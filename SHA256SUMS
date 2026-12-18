@@ -15,7 +15,7 @@ c538cd1ca899dc0edf062936b344906e7f14b05eff54579cfa86f97d1ff4ba4d  ./Lean/Kazhdan
 239748b0728b9df17eb363c6950601c567ed6f583eb67f3d81d9fdb08606d208  ./Lean/lake-manifest.json
 d5cbb3ac7aa8f87718c3edbea90d5b192a9289bdc473323e08abf16a5857911f  ./Lean/lakefile.toml
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  ./Lean/lean-toolchain
-fc5ebeb80414507a581689a2bda987dc3ef62425b25f86233d802dc4e0f1288b  ./README.md
+af9a869abb472434a4d5353a1d0ecbf2530905d81df7578fcf7d598b64895eaf  ./README.md
 84bed7690e99374aaaa19df9a2d25725e7089c21210cbccec5163105832a1d09  ./papers/kazhdan-polishchuk-small-ideals-and-partition-rank/Kazhdan-Polishchuk-Linear-Small-Ideals-and-Asymptotic-Partition-Rank.pdf
 65605d4091897eefbf5a37af4f3082f0e1508ee9b84bf347d5d1e1921d87aae6  ./papers/kazhdan-polishchuk-small-ideals-and-partition-rank/Kazhdan-Polishchuk-Linear-Small-Ideals-and-Asymptotic-Partition-Rank.tex
 36fd8cb5c327db5a12b6f2b385ccd3214ab25e05026ae5c00584262a2868448f  ./papers/kazhdan-polishchuk-small-ideals-and-partition-rank/PROOF-AUDIT.md
