@@ -1,0 +1,7 @@
+3131783d82f971e1a661deab7c0888410a6cdf225968b5a0989816e70a1878c6  ./.gitattributes
+fa75dbed7547bcf07a36fcd63bea43b4ae760245b2d76faff4dff589da3e013f  ./.gitignore
+7266e12910cd7f3c0eb2ebcbeb234f0bfeb1a36cfd9dceb858fd295d89500601  ./CITATION.cff
+bb7d48e18913bed2135b322c23d8a012304ff4dbfb4e268cb1e141bb3710fe48  ./LICENSE
+2b8b91b70cd09239c84815985b56e670cd8067dadd3078ca6c15ccde79d26eb9  ./README.md
+c0fa8c8129b74928be62047892d5e22f4ea05ae840eabb886ddb1fb1854c1fe2  ./papers/kazhdan-polishchuk-small-ideals-and-asymptotic-partition-rank/Kazhdan-Polishchuk-Linear-Small-Ideals-and-Asymptotic-Partition-Rank.pdf
+5b4f069c167689a1b2637822a7ca4bbfc54a73fc258fd15ef7057cb7d1cc6cb1  ./papers/kazhdan-polishchuk-small-ideals-and-asymptotic-partition-rank/Kazhdan-Polishchuk-Linear-Small-Ideals-and-Asymptotic-Partition-Rank.tex
