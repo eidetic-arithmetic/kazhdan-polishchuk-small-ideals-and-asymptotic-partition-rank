@@ -1,0 +1,102 @@
+'KazhdanPolishchukPartitionRank.kp_sharpness_codim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.kp_sharpness_d2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.kp_codim_bound_char0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.kp_lucas_digit_nonvanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.kp_prime_power_binomial_vanish' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KazhdanPolishchukPartitionRank.ml_copy_stability_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.ml_geometric_tail_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.ml_replication_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.ml_stage1_bilinear_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.char_free_tau_sq_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.ml_two_buffer_codim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.ml_dif_stage2_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.ml_submodular_sample_intersection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KazhdanPolishchukPartitionRank.triangular_linear_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.hom_collective_defect_selection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KazhdanPolishchukPartitionRank.shannonEntropy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.shannonEntropy_le_log_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.shannonEntropy_lt_log_card_of_ne_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KazhdanPolishchukPartitionRank.shannonEntropy_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.kl_cost_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.canonical_slice_flag_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.direct_sum_entropy_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.imperfect_field_expected_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.imperfect_field_strict_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.imperfect_field_boundary_attains_log_p' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KazhdanPolishchukPartitionRank.flag_semistability_weight_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KazhdanPolishchukPartitionRank.dual_pivot_union_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.tree_potential_sum_consistency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KazhdanPolishchukPartitionRank.dual_order_adjacent_swap_weak' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KazhdanPolishchukPartitionRank.tree_certificate_cut_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.spectral_point_superadd_submul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KazhdanPolishchukPartitionRank.tree_direct_sum_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.subspace_cap_supermodular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.ordered_ideals_thin_phi_supermodular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KazhdanPolishchukPartitionRank.ordered_ideals_thin_maximizer_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KazhdanPolishchukPartitionRank.ordered_ideals_thin_halving_steps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KazhdanPolishchukPartitionRank.steinberg_weight_degree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.steinberg_reflection_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.steinberg_depth_iteration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.link_join_differential_homotopy' depends on axioms: [propext]
+'KazhdanPolishchukPartitionRank.double_complex_compat_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.homotopy_error_propagation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.dual_flag_telescoping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.gr_pr_sandwich_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.ordered_budget_monotone_decay' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KazhdanPolishchukPartitionRank.propagation_exponent_three_quarters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KazhdanPolishchukPartitionRank.kkt_algebraic_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.alg_cert_strict_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.alg_cert_entropy_optimality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.theorem_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.theorem_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.theorem_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.theorem_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.theorem_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.theorem_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.supermodular_maximizer_sup_and_inf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KazhdanPolishchukPartitionRank.supermodular_unique_largest_maximizer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KazhdanPolishchukPartitionRank.supermodular_largest_maximizer_equivariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KazhdanPolishchukPartitionRank.dual_basis_rank_one_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.dual_basis_rank_one_sum_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.sqFreeMonomialEval_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KazhdanPolishchukPartitionRank.squarefree_monomial_linear_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KazhdanPolishchukPartitionRank.simplicial_cone_exact_of_homotopy' depends on axioms: [propext, Quot.sound]
+'KazhdanPolishchukPartitionRank.simplicial_cone_boundary_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

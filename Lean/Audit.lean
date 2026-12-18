@@ -1,0 +1,87 @@
+import KazhdanPolishchukPartitionRank
+
+/-!
+# Axiom Audit (`Audit.lean`)
+
+Prints the Lean axioms used by every public theorem in `KazhdanPolishchukPartitionRank`:
+- 49 unconditional theorems across `NormalJetsAndSmallIdeals`, `SupportAndTreePrices`, and
+  `OrderedIdealsAndExchange`;
+- 6 headline interface declarations (`theorem_A`–`theorem_F`) in `Paper`.
+
+All 55 declarations must depend exclusively on the standard Lean axioms
+(`propext`, `Classical.choice`, and `Quot.sound`), with zero `sorryAx` and zero custom axioms.
+-/
+
+-- Module 1: NormalJetsAndSmallIdeals (15 unconditional theorems)
+#print axioms KazhdanPolishchukPartitionRank.kp_sharpness_codim
+#print axioms KazhdanPolishchukPartitionRank.kp_sharpness_d2
+#print axioms KazhdanPolishchukPartitionRank.kp_codim_bound_char0
+#print axioms KazhdanPolishchukPartitionRank.kp_lucas_digit_nonvanishing
+#print axioms KazhdanPolishchukPartitionRank.kp_prime_power_binomial_vanish
+#print axioms KazhdanPolishchukPartitionRank.ml_copy_stability_ratio
+#print axioms KazhdanPolishchukPartitionRank.ml_geometric_tail_sum
+#print axioms KazhdanPolishchukPartitionRank.ml_replication_budget
+#print axioms KazhdanPolishchukPartitionRank.ml_stage1_bilinear_bound
+#print axioms KazhdanPolishchukPartitionRank.char_free_tau_sq_tangent
+#print axioms KazhdanPolishchukPartitionRank.ml_two_buffer_codim
+#print axioms KazhdanPolishchukPartitionRank.ml_dif_stage2_bound
+#print axioms KazhdanPolishchukPartitionRank.ml_submodular_sample_intersection
+#print axioms KazhdanPolishchukPartitionRank.triangular_linear_bound
+#print axioms KazhdanPolishchukPartitionRank.hom_collective_defect_selection
+
+-- Module 2: SupportAndTreePrices (17 unconditional theorems)
+#print axioms KazhdanPolishchukPartitionRank.shannonEntropy_nonneg
+#print axioms KazhdanPolishchukPartitionRank.shannonEntropy_le_log_card
+#print axioms KazhdanPolishchukPartitionRank.shannonEntropy_lt_log_card_of_ne_uniform
+#print axioms KazhdanPolishchukPartitionRank.shannonEntropy_concave
+#print axioms KazhdanPolishchukPartitionRank.kl_cost_upper_bound
+#print axioms KazhdanPolishchukPartitionRank.canonical_slice_flag_bound
+#print axioms KazhdanPolishchukPartitionRank.direct_sum_entropy_max
+#print axioms KazhdanPolishchukPartitionRank.imperfect_field_expected_sum
+#print axioms KazhdanPolishchukPartitionRank.imperfect_field_strict_gap
+#print axioms KazhdanPolishchukPartitionRank.imperfect_field_boundary_attains_log_p
+#print axioms KazhdanPolishchukPartitionRank.flag_semistability_weight_identity
+#print axioms KazhdanPolishchukPartitionRank.dual_pivot_union_bound
+#print axioms KazhdanPolishchukPartitionRank.tree_potential_sum_consistency
+#print axioms KazhdanPolishchukPartitionRank.dual_order_adjacent_swap_weak
+#print axioms KazhdanPolishchukPartitionRank.tree_certificate_cut_sum
+#print axioms KazhdanPolishchukPartitionRank.spectral_point_superadd_submul
+#print axioms KazhdanPolishchukPartitionRank.tree_direct_sum_shift
+
+-- Module 3: OrderedIdealsAndExchange (17 unconditional theorems)
+#print axioms KazhdanPolishchukPartitionRank.subspace_cap_supermodular
+#print axioms KazhdanPolishchukPartitionRank.ordered_ideals_thin_phi_supermodular
+#print axioms KazhdanPolishchukPartitionRank.ordered_ideals_thin_maximizer_bound
+#print axioms KazhdanPolishchukPartitionRank.ordered_ideals_thin_halving_steps
+#print axioms KazhdanPolishchukPartitionRank.steinberg_weight_degree_le
+#print axioms KazhdanPolishchukPartitionRank.steinberg_reflection_ge
+#print axioms KazhdanPolishchukPartitionRank.steinberg_depth_iteration
+#print axioms KazhdanPolishchukPartitionRank.link_join_differential_homotopy
+#print axioms KazhdanPolishchukPartitionRank.double_complex_compat_sign
+#print axioms KazhdanPolishchukPartitionRank.homotopy_error_propagation
+#print axioms KazhdanPolishchukPartitionRank.dual_flag_telescoping
+#print axioms KazhdanPolishchukPartitionRank.gr_pr_sandwich_roots
+#print axioms KazhdanPolishchukPartitionRank.ordered_budget_monotone_decay
+#print axioms KazhdanPolishchukPartitionRank.propagation_exponent_three_quarters
+#print axioms KazhdanPolishchukPartitionRank.kkt_algebraic_certificate
+#print axioms KazhdanPolishchukPartitionRank.alg_cert_strict_threshold
+#print axioms KazhdanPolishchukPartitionRank.alg_cert_entropy_optimality
+
+-- Module 5: Paper (6 headline interface declarations)
+#print axioms KazhdanPolishchukPartitionRank.theorem_A
+#print axioms KazhdanPolishchukPartitionRank.theorem_B
+#print axioms KazhdanPolishchukPartitionRank.theorem_C
+#print axioms KazhdanPolishchukPartitionRank.theorem_D
+#print axioms KazhdanPolishchukPartitionRank.theorem_E
+#print axioms KazhdanPolishchukPartitionRank.theorem_F
+
+-- Module 6: DeepBridges (v2 — 9 unconditional theorems)
+#print axioms KazhdanPolishchukPartitionRank.supermodular_maximizer_sup_and_inf
+#print axioms KazhdanPolishchukPartitionRank.supermodular_unique_largest_maximizer
+#print axioms KazhdanPolishchukPartitionRank.supermodular_largest_maximizer_equivariant
+#print axioms KazhdanPolishchukPartitionRank.dual_basis_rank_one_comp
+#print axioms KazhdanPolishchukPartitionRank.dual_basis_rank_one_sum_id
+#print axioms KazhdanPolishchukPartitionRank.sqFreeMonomialEval_indicator
+#print axioms KazhdanPolishchukPartitionRank.squarefree_monomial_linear_independent
+#print axioms KazhdanPolishchukPartitionRank.simplicial_cone_exact_of_homotopy
+#print axioms KazhdanPolishchukPartitionRank.simplicial_cone_boundary_identity

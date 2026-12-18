@@ -3,6 +3,8 @@ message: "If you use these results, please cite the paper."
 title: "Kazhdan–Polishchuk Conjecture B, Linear Small Ideals, and Asymptotic Partition Rank in Every Order and Characteristic"
 type: software
 authors:
+  - family-names: Etz
+    given-names: Nick
   - family-names: Gray
     given-names: Jason
 version: "0.1"
@@ -10,6 +12,8 @@ preferred-citation:
   type: manuscript
   title: "Kazhdan–Polishchuk Conjecture B, Linear Small Ideals, and Asymptotic Partition Rank in Every Order and Characteristic"
   authors:
+    - family-names: Etz
+      given-names: Nick
     - family-names: Gray
       given-names: Jason
   year: 2026
