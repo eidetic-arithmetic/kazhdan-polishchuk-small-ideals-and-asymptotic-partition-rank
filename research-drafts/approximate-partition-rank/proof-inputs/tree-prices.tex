@@ -1,0 +1,769 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}{Corollary}
+\newtheorem{example}{Example}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\PR}{PR}
+\newcommand{\K}{\mathbb K}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cS}{\mathcal S}
+\title{The price of a tensor on a tree\\
+\large Laminar partition rank and the upper quantum functionals}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a finite support formula for the upper quantum
+functionals of Christandl, Vrana and Zuiddam for all
+laminar distributions. These functionals are spectral
+points. Our construction and the spectral property
+hold also in positive characteristic, where no
+orthogonal isotypic projection is needed. The same
+optimization gives the asymptotic partition rank for
+any prescribed nonempty laminar family of cuts, with
+separate exponential budgets allowed on different
+cuts. The state spaces in the optimization are the
+two supports of the tensor across each cut. A common
+law on their labels interacts with independent changes
+of basis through two different orders of the pivots on
+each state space.
+\end{abstract}
+
+\section{The result}
+
+Let $T$ be a tensor in finitely many finite-dimensional
+legs over $K$, and let $\K$ be an algebraic closure.
+A family of nontrivial bipartitions is \emph{laminar}
+if two of its cuts never have all four intersections
+of their sides nonempty. Such a family can be
+represented by the edges $\cE$ of a finite tree,
+placing the original legs at its vertices $\cV$.
+For instance, orient the cuts by taking the sides
+missing a fixed leg. These sets are disjoint or
+nested. Add the whole set as root, use maximal
+proper subsets in the list as children and put
+each leg at the least set containing it.
+Conversely edge cuts of a tree are laminar.
+Use a nonempty family, with no repeated cuts.
+
+The partition rank for this family is the smallest
+number of terms in a sum for $T$, each term a product
+across one edge cut. Write $r_e$ for the number
+of terms assigned to $e$ in such a decomposition.
+We will keep track of these numbers separately.
+Ordinary slice rank uses the star with one leg
+at each leaf.
+
+Here is the finite optimization. Use the minimal
+tensor network of $T$ on the given tree, described
+in Section~\ref{minimal}. The edge $e=uv$ has
+dual spaces $E_{u,e}, E_{v,e}$ of dimension $n_e$,
+the rank of the cut. Choose a basis on one end
+and its dual on the other. The vertex tensor is
+\[
+                A_v\in C_v\otimes
+                             \bigotimes_{e\ni v} E_{v,e}
+\]
+where $C_v$ is the tensor product of the physical
+legs at $v$, or the ground field if none.
+A choice of incident labels is allowed if the
+corresponding coefficient in $C_v$ is nonzero.
+A \emph{labeling} assigns a label to each edge, the
+same at its two ends, with every vertex allowed.
+For a probability law $\mu$ on labelings, let $p_e$
+be its marginal on $e$. Use natural logarithms
+and Shannon entropy $H$.
+
+For $T\ne0$ and $w_e\ge0$ of sum one put
+\begin{equation}\label{value}
+        \log F_w(T)=
+                 \min_{\text{edge bases over }\K}
+                  \max_{\mu}\sum_e w_e H(p_e).
+\end{equation}
+Set $F_w(0)=0$. The list of all possible support
+patterns is finite. In particular a minimum is
+always attained. The law can equivalently be
+specified by laws on the allowed tuples at each
+vertex with agreeing edge marginals. To join
+them, sample at the root, then at each successive
+vertex condition on the label received from
+its parent. Zero-probability conditions need
+not be used.
+
+\begin{theorem}\label{spectral}
+For every tree and every $w$, $F_w$ is a spectral
+point, additive under direct sum, multiplicative
+under tensor product and monotone under local
+linear maps. A wire of size $r$ between two sites
+has value $r$ to the power given by the sum of
+weights along their path. Over $\mathbb C$,
+$F_w$ equals the upper quantum functional for
+this distribution of cuts.
+\end{theorem}
+
+\begin{theorem}\label{partition}
+For a nonzero tensor the limit of the $N$th roots
+of the partition ranks of $T^{\otimes N}$ for
+the given laminar family exists and equals
+\[
+       \min_w F_w(T)=
+      \exp\left(\min_{\text{edge bases over }\K}
+                       \max_\mu\min_e H(p_e)\right).
+\]
+More generally for any real list $a=(a_e)$,
+\begin{equation}\label{rates}
+ \lim_{N\to\infty}\frac1N\log
+   \min_{\text{decompositions of }T^{\otimes N}}
+       \max_e e^{-Na_e}r_e
+     =\min_w\left(\log F_w(T)-\sum_e w_e a_e\right).
+\end{equation}
+Decompositions here can be over $K$ itself.
+\end{theorem}
+
+The star recovers the geometric support functionals
+\cite{pos}. A path recovers the formula for saturated
+spectral points in \cite{line}. In the complex case
+the upper quantum functionals originated in
+\cite{cvz}. Botero, Christandl, Fraser, Leigh and
+Nieuwboer \cite{bc} separate them from the lower
+quantum functionals and ask about spectral extensions
+between the two. The upper end itself supplies
+such an extension. Nothing here asserts equality
+with the lower functional. The rank formula
+concerns one laminar family. Allowing crossing terms
+in a single decomposition is a further problem.
+
+\section{Minimal states and the meaning of a cut}\label{minimal}
+
+For a set $S$ of legs let $U_S$ be the image of
+$T$ under all contractions on the complementary
+legs. Across any cut $S|S^c$ the tensor identifies
+$U_S$ with $U_{S^c}^*$.
+Root the tree. For an edge to a child with
+subtree legs $S$, the state transmitted from that
+subtree is the space of observations $U_S^*$.
+It is paired with $U_S$ at the parent.
+At a vertex with child sets $S_j$ and subtree
+$S$, one has a natural inclusion
+\[
+                U_S\ \subseteq\ C_v\otimes\bigotimes_j U_{S_j}.
+\]
+Indeed $T$ is supported on $U_{S_j}$ in each
+of the disjoint sets of factors. The inclusion,
+as a tensor with last leg $U_S^*$, is $A_v$.
+At the root take $T$ itself in the corresponding
+product. Contracting all the edges recovers $T$.
+Every $A_v$ has full support on every incident
+edge space, since a drop there would lower the
+rank of that cut. This also proves directly that
+every local allowed tuple extends to a global
+labeling. Each edge label occurs at both endpoints.
+Rerooting gives the same tensors under the natural
+dual identifications. Equivalently, cutting an edge
+in any realization of the stated minimal dimensions
+recovers precisely these two support spaces from
+the two remaining networks. Their identifications
+with the states differ just by dual changes of bases.
+This proves the independence of \eqref{value}
+from network choices.
+
+A decomposition with budgets $r_e$ yields the
+following subspace cut. Work up from the leaves.
+At vertex $v$ with parent edge $e$ take
+$Y_e\subseteq E_{v,e}$ to be the space obtained
+by evaluating $A_v$ on arbitrary physical covectors
+and on the retained child spaces. Retain a subspace
+$X_e\subseteq Y_e$ with $\dim Y_e-\dim X_e\le r_e$.
+At the root the evaluations on retained child
+spaces are all zero.
+
+To see this, work first with the actual covectors
+on subtrees, taking spans at every step. At $v$
+form the tensor product of the retained child
+covector spaces and the full physical dual.
+Before sending to the parent impose annihilation
+of the $r_e$ factors on the subtree side of the
+terms assigned to $e$. This costs at most $r_e$
+dimensions also on mapping to the state space.
+All earlier conditions are preserved. At the root
+every term is annihilated because its designated
+subtree constraint has been imposed. This proves
+the assertion. It applies unchanged in tensor
+powers with the powered minimal states, since
+flattening ranks multiply.
+
+Conversely, to give an upper bound we use types.
+In fixed bases expand the powered network,
+grouping edge words by empirical frequencies.
+There are polynomially many lists of types in
+the power $N$. Each nonzero term after grouping
+has a law on labelings with those edge marginals:
+at least one compatible collection of words
+contributes. It has flattening rank at most
+$e^{N H(p_e)}$ at each edge, by the size of
+the corresponding type class. In particular
+one may assign the entire term to any chosen
+edge at that cost. The bases in an optimization
+over $\K$ are defined over a fixed finite extension
+of $K$. Descent of each cut decomposition costs
+at most a fixed factor: expand one side of each
+product in a field basis and apply a $K$-linear
+functional taking $1$ to $1$ to the whole sum.
+
+\section{The local theorem used at a vertex}
+
+Work over $\K$ now. In a space with a basis, group
+the coordinates into blocks and give them positive
+probabilities $p(x)$ summing to one over the whole
+space. In each block preserve the flag of spans
+of coordinates of probability \emph{at most} $s$.
+Call a list of marginals feasible for a coefficient-valued
+tensor if in every such block basis its support
+admits that list. We use the following result.
+
+\begin{lemma}[Flag products, \cite{fp}]\label{fp}
+Feasibility is preserved under tensor products,
+with product probabilities. The new blocks are
+pairs of blocks and the flags inside them use
+the product probabilities. The coefficient
+space need carry no observation or flag.
+\end{lemma}
+
+The proof in \cite{fp} uses the fixed auxiliary
+representation of \cite{pos} to realize tests
+by initial minors of prescribed heights. The
+important point for us is that after taking powers
+the bases preserving the new flags may mix coordinates
+from many different words, including ties between
+products. Merely applying a change of basis
+independently at each copy would not suffice.
+
+Here is a consequence in dual spaces. For a subspace
+$X$ let $P(X)$ be its pivot set in a specified order:
+these are the possible first nonzero positions of
+its nonzero elements. Equivalently one scans
+coordinate functionals on $X$, retaining each
+that increases the span. Pivot sets have cardinality
+$\dim X$ and are nested under subspace inclusion.
+For an increasing probability order their total
+mass is the minimum over orders, denoted by
+$p_-(X)$. Indeed interchanging adjacent positions
+changes a pivot only by replacing one by the other,
+favoring the earlier position.
+
+\begin{lemma}\label{zero}
+Suppose a tensor with $k$ virtual legs has feasible
+marginals, and vanishes on the tensor product of
+subspaces $X_i$ of the virtual duals. Suppose each
+$X_i$ is a direct sum by blocks. Then
+\[
+                   \sum_i\sum_b p_{i,-}(X_{i,b})\le k-1 ,
+\]
+using the unnormalized weights in each block.
+\end{lemma}
+\begin{proof}
+In each dual block take a basis respecting the
+high probability flag and making $X_{i,b}$ a
+coordinate space. Its labels on that subspace
+have mass $p_{i,-}(X_{i,b})$, by taking pivots
+in increasing order. The primal bases preserve
+the required low probability flags. Under a
+feasible law the probability that all selected
+coordinates belong to the indicated spaces is
+zero by the vanishing assumption. The union bound
+on the complements proves the result.
+\end{proof}
+
+\section{Opposite potential flags}
+
+For now all $w_e$ are positive. Choose minimizing
+bases and a maximizing law in \eqref{value}.
+Put $L=\log F_w(T)$. Each $p_e$ is positive:
+if a label were unused, mixing a small mass on
+a labeling through it would increase entropy
+by order $-\epsilon\log\epsilon$ with at most
+$O(\epsilon)$ losses at positive entries.
+Let
+\[
+                    \ell_e(x)=-w_e\log p_e(x).
+\]
+The derivative along mixing in any one labeling
+shows that its total length is at most $L$.
+The mean length is $L$, so every labeling of
+positive probability attains the bound.
+
+For $e=uv$ and a prescribed label $x$ of $e$,
+let $m_{u\to v}(x)$ be the largest sum of lengths
+on the $u$ side, excluding $e$ itself, over
+labelings of that side compatible with $x$.
+The two sides can be chosen independently.
+Because $x$ occurs with positive probability,
+\[
+           m_{u\to v}(x)+\ell_e(x)+m_{v\to u}(x)=L .
+\]
+Put $\lambda_{v,e}=\ell_e+m_{u\to v}$.
+Thus
+\begin{align}
+  \lambda_{u,e}(x)+\lambda_{v,e}(x)&=L+\ell_e(x),
+                                                  \label{sum}\\
+   \sum_{e\ni v}\lambda_{v,e}(x_e)&\le L
+                        \quad\text{at every allowed tuple at }v .
+                                                  \label{local}
+\end{align}
+For \eqref{local} simply extend on each incident
+branch by a maximizing labeling. Let $B_v$ denote
+the part of $A_v$ at equality in \eqref{local}.
+
+\begin{lemma}\label{localfair}
+At $v$ use the levels of $\lambda_{v,e}$ as
+blocks in each incident leg. Then $B_v$ has
+feasible marginals $p_e$, for the low probability
+flags inside the blocks.
+\end{lemma}
+\begin{proof}
+Change bases in the blocks at $v$ preserving the
+specified flags, effecting the dual changes at
+the neighboring vertices. At $v$ the fixed levels
+are preserved. Within each block the low probability
+flag is the high $\lambda_{u,e}$ flag, by
+\eqref{sum}. Consequently on the dual spaces the
+low $\lambda_{u,e}$ flags are preserved, and
+\eqref{local} continues to hold everywhere.
+At $v$ its equality part is exactly the transformed
+$B_v$. Here we use that being supported in total
+weight at most $L$ depends only on the low flags,
+by taking sums of products of their steps.
+
+Sum \eqref{local} over all vertices and use
+\eqref{sum} and $|\cV|=|\cE|+1$. Every allowed
+global labeling in the new bases still has length
+at most $L$. For any law with marginals $q_e$
+we get
+\[
+        \sum_e w_e H(q_e)\le
+          \sum_{e,x}q_e(x)\ell_e(x)\le L.
+\]
+The first bound is relative entropy. Since the
+original bases minimized the maximum, both
+inequalities must be equalities for a maximizing
+law. Thus $q_e=p_e$ everywhere and every used
+tuple is tight at each vertex. The law at $v$
+gives the assertion.
+\end{proof}
+
+We spell out a slightly more general sufficient
+condition, needed to handle direct sums. Suppose
+given bases, strictly positive probabilities and
+potentials satisfying \eqref{sum} and \eqref{local}
+with $\ell_e=-w_e\log p_e$. Allow the local blocks
+to refine the levels of $\lambda_{v,e}$. Require
+the following at each vertex:
+\begin{enumerate}
+\item $B_v$ has feasible marginals for those blocks
+and the low probability flags therein.
+\item There are integer labels on the blocks,
+distinct on every single leg, such that independently
+scaling the block coordinates by the corresponding
+powers of one common parameter carries $B_v$ into
+itself up to scalar. A simultaneous action on the
+physical space $C_v$ is allowed.
+\end{enumerate}
+We refer to these conditions together with
+\eqref{sum}, \eqref{local} as a certificate.
+For the preceding lemma the second condition
+is automatic. The numbers $\lambda_{v,e}$ give
+constant sum on the support of $B_v$. Replace
+these real numbers by integers preserving that
+equality and the distinct levels, using rational
+approximation in a rational linear subspace.
+No relation between the integer labels used at
+different vertices is required. By the first
+condition the expected sum of $\lambda_{v,e}$
+at each vertex is $L$. Adding gives
+$L=\sum_e w_e H(p_e)$.
+
+\section{The subspace inequality in every power}
+
+In the $N$th power, the labels are words.
+Add potentials over their letters, and multiply
+probabilities, writing $\Lambda_{v,e}$ for the sum
+and $P_e=p_e^{\otimes N}$. The powered version
+of \eqref{local} has upper bound $NL$, with
+equality tensor exactly $B_v^{\otimes N}$.
+
+On the dual space of the leg at $v$ assign a
+subspace $X$ mass $M_{v,e}(X)$ equal to its total
+pivot probability in the order
+\begin{equation}\label{order}
+      \text{increasing }\Lambda_{v,e},\qquad
+      \text{then decreasing }\Lambda_{u,e}.
+\end{equation}
+The second key within a fixed first key means
+increasing $P_e$. Use arbitrary final ties.
+The mass is monotone under inclusion.
+
+\begin{lemma}\label{vertex}
+Under a certificate, if $A_v^{\otimes N}$ vanishes
+on $\bigotimes_{e\ni v} X_e$ for subspaces of
+the incident dual spaces, then
+\[
+                   \sum_{e\ni v} M_{v,e}(X_e)
+                                      \le\deg(v)-1 .
+\]
+\end{lemma}
+\begin{proof}
+First pass to the leading pieces for the first
+key in \eqref{order}. At a level $t$ use the
+projection onto that level of the vectors in
+$X_e$ zero at all smaller levels. Take the direct
+sum of the pieces, denoted by $Z_e$. Then
+$B_v^{\otimes N}$ vanishes on $\bigotimes Z_e$.
+Indeed for a tuple of levels of sum $NL$ take
+lifts of their leading vectors. Every term of
+strictly larger total potential vanishes by
+\eqref{local}. The other level tuples have
+zero coefficient in the equality part by
+definition. The mass of $X_e$ is the sum over
+levels of the minimum pivot probabilities of
+these pieces.
+
+Within a level, blocks indexed by different words
+of the original blocks may be mixed in $Z_e$.
+Separate them as follows. The integer action
+from the certificate is available independently
+at each letter of $B_v^{\otimes N}$. Combine
+these actions into a one-parameter action whose
+weights distinguish all block words within
+each leg. This is possible by avoiding finitely
+many proper hyperplanes in the integer lattice.
+On the dual spaces act by the contragredient
+maps. The vanishing persists, including in
+the presence of a simultaneous invertible action
+on the coefficient space. Take the limit of the
+spaces as the parameter tends to zero in their
+Grassmannians. Equivalently, take leading pieces
+in the integer weights. The limits split by
+block words, the separate level dimensions are
+unchanged and the vanishing condition is closed.
+
+Within a first-key level the minimum pivot mass
+cannot go down in this limit. To see it, write
+the mass as the least total probability of
+a set of indices with nonzero Pl\"ucker coordinate.
+Diagonal scaling preserves the set of nonzero
+coordinates until the limit, where some can
+disappear. In the limit the minimum is the sum
+of the separate minima in the block words.
+Now apply Lemma~\ref{fp} to $B_v^{\otimes N}$
+and then Lemma~\ref{zero} to the limit spaces.
+This proves the claimed inequality for the
+original masses.
+\end{proof}
+
+\begin{lemma}\label{reverse}
+On the opposite ends of an edge, for $X$ in
+the dual at $v$ and its annihilator $X^\perp$
+in the dual at $u$,
+\[
+                  M_{v,e}(X)+M_{u,e}(X^\perp)\ge1.
+\]
+\end{lemma}
+\begin{proof}
+In reverse coordinate orders the two pivot sets
+are complementary. Indeed the ranks of projection
+of $X$ on a prefix equal the prefix size minus
+the dimension of $X^\perp$ supported in that prefix.
+Taking successive differences gives the assertion.
+It remains to compare the order at $v$ with
+the reverse of the order at $u$ on $X$.
+Both sort by increasing $\Lambda_{v,e}$ and
+decreasing $\Lambda_{u,e}$, with opposite priority.
+In changing to priority for $\Lambda_{v,e}$,
+each reversed pair puts first the coordinate
+with both potentials weakly smaller, hence
+weakly larger $P_e$ by \eqref{sum}. Sorting
+by adjacent swaps cannot lower the mass.
+\end{proof}
+
+\begin{prop}\label{lower}
+Under a certificate, for every $\delta>0$ all
+laminar decompositions of $T^{\otimes N}$ satisfy
+\begin{equation}\label{budget}
+          \sum_e r_e\,\exp(-N(H(p_e)-\delta))
+                                      \ \ge\ 1-o(1).
+\end{equation}
+\end{prop}
+\begin{proof}
+Take the subspace cut of Section~\ref{minimal}.
+At a child vertex $v$ use on the edge $e$ to its
+parent the space $Y_e^\perp$, and at the parent
+$u$ use the transmitted space $X_e$. These choices
+give the vanishing condition of Lemma~\ref{vertex}
+everywhere, including the root. The masses sum
+over vertices to at most
+$\sum_v(\deg(v)-1)=|\cE|-1$. Before replacing
+$Y_e$ at the parent by $X_e$, the sum over edges
+is at least $|\cE|$ by Lemma~\ref{reverse}.
+Thus the sum of the losses
+$M_{u,e}(Y_e)-M_{u,e}(X_e)$ is at least one.
+Each loss is the probability of a set of at most
+$r_e$ words by nesting of pivots. Under $P_e$
+the total probability of words of probability
+greater than $\exp(-N(H(p_e)-\delta))$ tends
+to zero by the law of large numbers. This proves
+\eqref{budget}, with the error independent of
+the decomposition.
+\end{proof}
+
+\section{Partition rank and the spectral assertions}
+
+\begin{lemma}\label{test}
+If the certificate bounds \eqref{budget} hold
+with entropies $h_e$ on a tensor $T$, then
+$\log F_w(T)\ge\sum_e w_e h_e$ for every
+weight vector $w$. Also
+$\log F_w(T^{\otimes m})\ge m\sum_e w_e h_e$
+for every $m\ge1$.
+\end{lemma}
+\begin{proof}
+A violating graph for the $m$th power with a
+gap $m\epsilon$ would force every law on that
+graph to have some edge entropy at most
+$m(h_e-\epsilon)$. In the $k$th power of that
+network use the type decomposition in
+Section~\ref{minimal}. Assign each list to such
+an edge. This gives
+$r_e\le(k+1)^{O_m(1)}e^{km(h_e-\epsilon)}$
+at every edge, contradicting \eqref{budget}
+for $N=km$ and $\delta=\epsilon/2$.
+\end{proof}
+
+\begin{proof}[Proof of the spectral properties in Theorem~\ref{spectral}]
+Take $w_e>0$. Every
+laminar decomposition passes to a restriction
+at no extra cost. Thus the lower bounds for the
+restricted tensor hold also for the original
+one. Apply Lemma~\ref{test}. For submultiplicativity,
+choose product bases of the minimal networks.
+Every labeling projects to one in each of the
+two systems. Marginal entropy is subadditive
+under this projection to the two parts of a label.
+The product network is minimal since the ranks
+multiply. This gives the upper bound for a product.
+On powers it is an equality by Lemma~\ref{test}
+applied at the optimizing certificate.
+
+It remains to prove additivity. For $T_1\oplus T_2$
+take direct sums on the edges of their two
+optimal networks, keeping each vertex tensor
+on the two corresponding blocks. At a vertex
+carrying original legs use the natural embeddings
+into the two summands of each of those legs.
+At an unmarked vertex take the ordinary sum
+of the two block tensors. All edges give
+nontrivial cuts of the legs, so the ranks
+add and this network is minimal. Connectivity
+forces one common summand on each labeling.
+In these bases the maximum is
+\[
+ L=\log(e^{L_1}+e^{L_2}),\qquad
+                         L_j=\log F_w(T_j),
+\]
+by mixing the two maximizing laws with probabilities
+$s_j=e^{L_j-L}$. Indeed the entropy contribution
+of the choice of summand occurs on every edge,
+with total weight one.
+
+This law admits a certificate. Construct the
+potentials by the same branch maxima as before,
+which only used optimality of the law in the given
+bases. Within each summand the length at $e$
+increases by the constant $-w_e\log s_j$.
+Prescribing the edge label fixes the summand
+throughout its branch, so each potential changes
+by a constant within the summand, and the tight
+tensors are the sums of the old tight tensors
+in their respective blocks. Refine the blocks
+by summand. Their feasibility follows by mixing
+the local laws with probabilities $s_j$. To
+obtain the integer action, first take the old
+actions on the two parts. Add integer shifts
+constant per incident leg in each summand so
+their two total characters agree and labels
+are distinct on each leg. If the degree is at
+least two this avoids finitely many hyperplanes
+subject to one sum constraint. At a leaf the
+two physical summands can absorb the character
+difference, since each leaf has physical legs.
+Thus \eqref{budget} and Lemma~\ref{test} give
+the reverse inequality for additivity.
+Finally apply preservation of squares to
+$T_1\oplus T_2$ and cancel the pure squares.
+This proves multiplicativity. Zero tensors cause
+no difficulty. All identities pass to zero weights
+by continuity of \eqref{value}.
+
+For a wire, each gap on the indicated path carries
+the same index. In any bases, the matrices relating
+two successive labels on this path are invertible
+and hence contain a permutation in their support.
+A uniform label propagated along these permutations
+attains the upper bound from the individual
+dimensions. All other edges have dimension one.
+This proves the wire assertion and also normalization.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{partition}]
+Write $D$ for the right side in \eqref{rates}.
+Interchanging the two minima and applying minimax
+to the compact simplex of weights and the simplex
+of labeling laws on each fixed graph gives
+\[
+       D=\min_{\text{edge bases}}\max_\mu
+                                    \min_e(H(p_e)-a_e).
+\]
+Here the objective before minimax is linear in
+the weights and concave continuous in the law.
+Use minimizing bases. In the type construction
+assign each list to an edge with
+$H(p_e)-a_e\le D$. This proves the upper bound
+with a polynomial factor.
+
+For the lower bound minimize the same expression
+before minimax with weights restricted by
+$w_e\ge\epsilon$ for a small positive $\epsilon$.
+Choose optimal bases and a maximizing law.
+On that graph the vector of marginals is unique
+by strict concavity. Thus the objective maximized
+over laws has derivative in weight directions given
+by the vector $H(p_e)-a_e$. This follows also
+by bounding each difference quotient using the
+old and the new maximizing marginals and using
+compactness. The chosen weight vector minimizes
+the objective on this graph on the truncated
+simplex. Therefore its gradient has least dot
+product there at the same weight vector. Testing
+the weight concentrated up to $O(\epsilon)$ on
+one edge gives
+\[
+                     H(p_e)-a_e\ge D-O(\epsilon)
+                                   \qquad\text{on every edge}.
+\]
+Apply Proposition~\ref{lower} with this certificate
+and $\delta=\epsilon$. At least one edge must
+have $e^{-Na_e} r_e\ge e^{N(D-O(\epsilon))}/(2|\cE|)$
+for large $N$. Let $\epsilon$ tend to zero after
+$N$ tends to infinity. This proves \eqref{rates}.
+The sum and maximum of the counts differ by
+at most a factor $|\cE|$, giving the first assertion.
+\end{proof}
+
+\section{Identification with the upper quantum functional}
+
+In this section work over $\mathbb C$. For each
+edge cut choose the side away from a root.
+On $N$ copies take the central symmetric group
+projector with partition $\nu_e\vdash N$ acting
+by permutations of those copies on that side.
+These projectors commute for a laminar family,
+since a central element on a smaller side commutes
+with simultaneous permutations on the larger one.
+Recall \cite[Definition 2.12]{bc}: the logarithm
+of the upper quantum functional, with natural
+logarithms throughout, is the supremum of
+\begin{equation}\label{quan}
+                   \sum_e w_e H(\nu_e/N)
+\end{equation}
+over $N$ and lists with nonzero joint projection
+of $T^{\otimes N}$. We can use the full tree even
+when some weights are zero, by resolving the
+identity at the remaining edges.
+
+In the powered network the joint projection is
+obtained simply by inserting the same central
+projector in each corresponding state space.
+Indeed a simultaneous permutation on a whole
+subtree slides through its copied tensors to
+the remaining edge. Projectors already inserted
+below it commute with that permutation. Proceed
+up from the leaves, using that symmetric group
+central isotypic projectors are unchanged by
+inversion when changing the side of a cut.
+
+Fix any bases. Each projector preserves the
+histogram of its input word. A nonzero entry
+between two words of type $p_e$ requires the
+partition $\nu_e$ to dominate the decreasing
+rearrangement of $Np_e$. This is Young's rule
+on the permutation module for that type, or
+the weight criterion in Schur--Weyl duality.
+In expanding a nonzero projected tensor select
+one nonzero contribution. At each vertex the
+$N$ local tuples give a probability law on
+allowed tuples, with agreeing edge histograms
+because of type preservation. They join to
+a law $\mu$. Schur concavity gives
+$H(\nu_e/N)\le H(p_e)$ for every edge. This
+bounds \eqref{quan} by \eqref{value}.
+
+For the other direction take positive weights
+and a minimizing graph with optimizing marginals
+$p_e$. Suppose the supremum of \eqref{quan}
+were smaller than $\sum w_e H(p_e)$ by
+$\epsilon>0$. Resolve all the edge identities
+into their isotypic projectors. There are only
+polynomially many lists since every nonzero
+$\nu_e$ has at most $n_e$ rows. For every
+nonzero term some edge satisfies
+$H(\nu_e/N)\le H(p_e)-\epsilon$. The rank there
+is at most the dimension of the projected state
+space, which is at most
+\[
+                (N+1)^{O_{n_e}(1)}
+                                \exp(N H(\nu_e/N)).
+\]
+Indeed the multiplicity of that symmetric group
+module in the tensor power on $n_e$ letters is
+polynomially bounded by the Weyl dimension formula,
+and its dimension is at most the multinomial
+coefficient of the row sizes. Assigning each
+term to that edge contradicts \eqref{budget}.
+Finally the supremum of \eqref{quan} is continuous
+in the weights, since its coordinate entropies
+are uniformly bounded. This proves the remaining
+assertion of Theorem~\ref{spectral}.
+
+
+\begin{thebibliography}{99}
+\bibitem{bc} A. Botero, M. Christandl, T. C. Fraser,
+I. Leigh and H. Nieuwboer,
+\href{https://arxiv.org/abs/2604.18283}
+{On quantum functionals for higher-order tensors},
+2026.
+\bibitem{cvz} M. Christandl, P. Vrana and J. Zuiddam,
+\href{https://arxiv.org/abs/1709.07851}{Universal points
+in the asymptotic spectrum of tensors}.
+\bibitem{fp} Companion manuscript,
+\href{https://github.com/Jason1649/Math/blob/main/research/forced-computation/flagged-products.md}
+{Tensor products preserve prescribed marginals in
+every flag basis}, 13 December 2026.
+\bibitem{line} Companion manuscript,
+\href{https://github.com/Jason1649/Math/blob/main/research/forced-computation/line-prices.pdf}
+{The price of a tensor on a line}, 13 December 2026.
+\bibitem{pos} Companion manuscript,
+\href{https://github.com/Jason1649/Math/blob/main/research/forced-computation/positive-support.pdf}
+{Support functionals in positive characteristic},
+13 December 2026.
+\end{thebibliography}
+\end{document}

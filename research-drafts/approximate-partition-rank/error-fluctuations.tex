@@ -1,0 +1,468 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}{Corollary}
+\newtheorem{example}{Example}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Tr}{tr}
+\DeclareMathOperator{\PR}{PR}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\bS}{\mathfrak S}
+\title{The fluctuation law for approximate partition rank\\
+\large A square-root advantage from crossing cuts}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+At a fixed nonzero error the logarithm of the required
+partition rank of a tensor power is governed to second
+order by the minimum of a correlated Gaussian vector.
+Its covariance is determined by the one-copy marginal
+information operators at the cuts of least entropy.
+These operators can fail to commute. Strong subadditivity
+forces their expected commutators to vanish, allowing a
+classical joint limit. On a cycle of four entangled pairs
+the resulting error tradeoff beats that of every tree by
+a factor exponential in the square root of the number
+of copies.
+\end{abstract}
+
+\section{Statement}
+
+Fix a unit vector $T\in V=\bigotimes_{i=1}^d V_i$ on
+finite-dimensional complex Hilbert spaces, $d\ge2$.
+Use the cuts $\cA=\{\varnothing\ne S\subseteq[d-1]\}$
+where $S$ represents $S|S^c$.
+Write $\rho_S$ for the marginal of $T$ on $S$ and
+$h_S=H(\rho_S)$ for its von Neumann entropy in nats.
+Take $\cF=\cA$ or any nonempty laminar family of cuts,
+i.e.\ one where the chosen sides are disjoint or nested.
+Let $\PR_\cF$ count the least number of products in
+a sum across cuts from $\cF$. Use ordinary Hilbert norm,
+with arbitrary approximants, and set
+\[
+ \begin{split}
+  D_N(r)&=\inf_{\PR_\cF(Y)\le r}\|T^{\otimes N}-Y\|^2,\\
+  h&=\min_{S\in\cF} h_S,\qquad
+            \cM=\{S\in\cF:h_S=h\}.
+ \end{split}
+\]
+Powers group corresponding legs. Define on $\supp \rho_S$
+the centered information
+\[
+                    L_S=-\log\rho_S-h_S I .
+\]
+Extend by zero on its kernel, then by identity on the
+other legs. Write $G=(G_S)_{S\in\cM}$ for a centered
+real Gaussian vector, possibly singular, with covariance
+\[
+                  \Sigma_{SF}=\Re\langle L_S T,L_F T\rangle .
+\]
+\begin{theorem}\label{main}
+Put $Z=\min_{S\in\cM}G_S$. At every $z$ with
+$\Prb(G_S=z)=0$ for all $S\in\cM$, for any
+$r_N$ with $\log r_N=Nh+z\sqrt N+o(\sqrt N)$,
+\[
+                       \lim_{N\to\infty}D_N(r_N)=\Prb(Z>z).
+\]
+For $0<\epsilon<1$, let $R_N(\epsilon)$ be the least
+rank achieving squared error at most $\epsilon$.
+Then
+\[
+             \log R_N(\epsilon)=Nh+q_\epsilon\sqrt N+o(\sqrt N),
+          \qquad
+ q_\epsilon=\inf\{z:\Prb(Z>z)\le\epsilon\}.
+\]
+The quantile formula is unchanged if using an infimum
+of errors at each rank or permitting border partition
+rank.
+\end{theorem}
+
+\section{The limiting commutators}
+
+\begin{lemma}\label{real}
+For $S,F\in\cM$, $\langle L_S T,L_F T\rangle$ is real.
+\end{lemma}
+\begin{proof}
+The result holds for any disjoint or nested $S,F$.
+For disjoint sets the operators commute, and if
+$S\subseteq F$ the expectation of the commutator is
+zero by taking the trace against $\rho_F$, which
+commutes with $L_F$ on $F$.
+
+For crossing cuts we must be in the full family.
+Strong subadditivity and minimality give
+\[
+             2h=h_S+h_F\ge h_{S\cap F}+h_{S\cup F}\ge2h .
+\]
+Both new sets are nonempty proper sides since the
+chosen sides omit the last leg. Differentiate this
+saturated entropy inequality along the unit sphere
+at $T$. For any tangent $v$ the derivative of $h_S$
+is $2\Re\langle L_ST,v\rangle$. This holds even
+with zero eigenvalues. Along a smooth curve their
+new masses are $O(t^2)$ by the singular-value
+perturbation bound on the flattening, so their
+entropy is $o(t)$. On the positive cluster the
+ordinary trace derivative applies.
+Since each $L_ST$ is orthogonal to $T$, equality
+of the tangent functionals gives
+\[
+               L_S T+L_F T=L_{S\cap F}T+L_{S\cup F}T .
+\]
+Take the inner product with $L_ST$. Both new terms
+give real numbers by nesting.
+\end{proof}
+
+Let $A_{S,N}=N^{-1/2}\sum_{j=1}^N L_S^{(j)}$, summing
+over the copies. For any fixed ordered list of minimizing
+cuts, with repetitions permitted, and real $t_l$ we have
+\begin{equation}\label{CLT}
+ \left\langle T^{\otimes N},
+              \prod_l e^{it_l A_{S_l,N}}T^{\otimes N}\right\rangle
+      \longrightarrow
+           \E\exp\left(i\sum_l t_l G_{S_l}\right).
+\end{equation}
+Indeed this is the $N$th power of the one-copy ordered
+expectation with times $t_l/\sqrt N$. The linear term
+vanishes and Lemma~\ref{real} makes the quadratic term
+$-(2N)^{-1}\sum_{j,l}t_jt_l\Sigma_{S_j S_l}$, with
+remainder $O(N^{-3/2})$. This proves \eqref{CLT}
+directly.
+
+\section{Replacing isotypic projections in ordered products}
+
+On side $S$ of $N$ copies let $Q_{S,N}$ be the sum of
+the central isotypic projections of $\bS_N$ for partitions
+$\lambda$ whose symmetric group dimensions satisfy
+\begin{equation}\label{threshold}
+             \log f^\lambda \le Nh+z\sqrt N+o(\sqrt N),
+               \qquad f^\lambda=\dim[\lambda].
+\end{equation}
+Use any deterministic error in this threshold, separately
+on each cut. For a minimizing cut the proposed
+replacement will be the spectral projector
+$B_{S,N}=\mathbf 1_{(-\infty,z]}(A_{S,N})$.
+For a nonminimizing cut put $B_{S,N}=0$.
+
+\begin{lemma}\label{local}
+Let $T_N=U(N^{-1/2})T$, where $U(t)$ is a smooth
+one-copy unitary curve with $U(0)=I$.
+Under the continuity condition of Theorem~\ref{main},
+\[
+           \|(Q_{S,N}-B_{S,N})T_N^{\otimes N}\|\longrightarrow0.
+\]
+\end{lemma}
+\begin{proof}
+Choose an eigenbasis of $\rho_S$ with eigenvalues
+$p_1,\ldots,p_b$ including zeros. On $N$ copies of
+that side simultaneously measure $\lambda$ and the
+histogram $q$ of the basis word, normalized to sum
+one. These projectors commute since histograms are
+preserved by permutations. If the joint result is
+possible, Young's rule and the row multinomial bound
+give
+\[
+          \log f^\lambda\le NH(\lambda/N)\le NH(q).
+\]
+Set $p_j^+=(p_j+N^{-2})/(1+bN^{-2})$. Consequently
+the difference
+\[
+                    -N\sum_j q_j\log p_j^+-\log f^\lambda
+\]
+is nonnegative pointwise. Under $T_N^{\otimes N}$ its
+mean is $O(\log N)$. To see this, write $\sigma$ for the
+marginal of $T_N$ on $S$. Schur--Weyl decomposition of
+$\sigma^{\otimes N}$ shows that
+\[
+                \E\log f^\lambda\ge N H(\sigma)-O(\log N).
+\]
+Indeed this state commutes with all permutations. Each
+block is maximally mixed on $[\lambda]$ times a state
+on its multiplicity space. The label count and all
+multiplicities are polynomially bounded by fixed row
+number and the Weyl dimension formula. The expectation
+of the first term in the difference is
+$-N\sum_j \sigma_{jj}\log p_j^+$. We claim
+\begin{equation}\label{smooth}
+         -\sum_j\sigma_{jj}\log p_j^+ - H(\sigma)
+                                          =O(N^{-1}\log N).
+\end{equation}
+Write $t=N^{-1/2}$ and view $\sigma=\sigma(t)$ as a
+smooth curve. Each diagonal entry starting at zero is
+$O(t^2)$ by nonnegativity, as is each eigenvalue from
+the zero cluster by the flattening argument. On the
+positive cluster the entropy trace has a second-order
+Taylor bound, by smooth spectral calculus away from
+zero, with linear term
+$-\sum_{p_j>0}\sigma'_{jj}(0)\log p_j$ since the
+positive cluster has zero trace derivative. This is
+also the linear term of the cross entropy in
+\eqref{smooth}. The smoothed probabilities change
+the positive logarithms by $O(N^{-2})$ and the
+zero terms cost $O(t^2\log N)$, proving the claim.
+
+It follows that $\log f^\lambda$ differs in mean
+absolute value by $O(\log N)$ from the measured
+value of $Nh_S+\sqrt N A_{S,N}$. Indeed the zero
+symbols occur in expected total number $O(1)$
+and all other scores differ by $O(N^{-2})$ per copy.
+The spectral variables for $A_{S,N}$ and $Q_{S,N}$
+are functions of the joint measurement.
+The first variable is a normalized sum of bounded
+independent scores. Its limit law is Gaussian with
+variance $\|L_ST\|^2$ and mean given by the derivative
+of the one-copy mean along $U(t)T$ at zero. This follows
+by a one-variable characteristic function expansion.
+When the variance is zero, $L_S T=0$ and the derivative
+vanishes, so the limit is zero. For minimizing cuts the
+threshold $z$ has no atom under this limit law. The
+two decisions therefore disagree with probability
+tending to zero. For other cuts the linear entropy gap
+makes the low-dimensional decision have probability
+tending to zero. Since the projections commute on this
+one cut, the disagreement probability is the claimed
+squared norm.
+\end{proof}
+
+\begin{prop}\label{moments}
+For every finite ordered word $S_1,\ldots,S_l$ in
+$\cF$ one has
+\[
+ \left\langle T^{\otimes N},
+       Q_{S_1,N}\cdots Q_{S_l,N} T^{\otimes N}\right\rangle
+       \longrightarrow
+          \E\prod_{j=1}^l B_{S_j},
+        \qquad B_S=
+    \begin{cases}
+       \mathbf 1_{\{G_S\le z\}},& S\in\cM,\\
+       0,&S\notin\cM .
+    \end{cases}
+\]
+\end{prop}
+\begin{proof}
+Approximate the ordered word from right to left.
+At a minimizing cut use a finite trigonometric polynomial
+in $A_{S,N}$, uniformly bounded by one on the real line.
+At other cuts use zero. Each suffix already replaced
+produces a finite combination of sequences
+$T_N^{\otimes N}$ as in Lemma~\ref{local}, since a
+product of exponentials of the normalized sums is the
+tensor power of a product of one-copy unitaries with
+times proportional to $N^{-1/2}$.
+
+For any fixed finite collection of these sequences
+one polynomial can approximate the half-line indicator
+in mean square to arbitrary limiting precision for
+all of them and for $G_S$. Indeed their limiting laws
+have no atom at $z$. Choose a large compact interval
+with small tail probabilities and smooth the jump
+in a small neighborhood of $z$. Extend continuously
+and periodically with values in $[0,1]$, then use
+Fej\'er approximation. Weak convergence gives the
+same error bound in the limit for the finite-$N$
+laws, with arbitrary slack. By Lemma~\ref{local}
+this approximates the original projection on every
+required sequence. Choose the errors small enough at
+each step to allow for the finite sum of absolute
+coefficients of the suffix. The operators to the left
+are contractions. Thus the quantum expectation is
+approximated to arbitrary limiting precision, as is
+the classical expectation by the corresponding product
+of bounded functions. For the two finite expansions
+\eqref{CLT} gives equality in the limit.
+\end{proof}
+
+\section{From the sum of projections to rank}
+
+Let $\cL_N$ be the sum of the ranges of $Q_{S,N}$ over
+$S\in\cF$ and put $Q_N=\sum_{S\in\cF} Q_{S,N}$.
+First take thresholds of the form \eqref{threshold}
+for which $Q_N$ has spectrum in
+$\{0\}\cup[c,|\cF|]$ with a fixed $0<c\le1$.
+In the laminar case this holds automatically with $c=1$,
+since the projections commute. For the full family
+we arrange it below.
+Proposition~\ref{moments} gives convergence of all
+moments of the spectral measure of $Q_N$ on
+$T^{\otimes N}$ to those of $\sum_{S\in\cF} B_S$.
+Approximate a continuous function equal to one at
+zero and zero on $[c,|\cF|]$ by polynomials. Since
+the kernel is the orthogonal complement of the sum
+of ranges, we obtain
+\begin{equation}\label{mass}
+       \lim_{N\to\infty}
+         \dist(T^{\otimes N},\cL_N)^2=\Prb(Z>z).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+First suppose $r_N$ tends to infinity faster than
+every polynomial. In the full family use thresholds
+for dimensions
+\[
+                     R_S=r_N N^{a_{|S|}}
+\]
+as in Proposition 1 (adaptive separation) of
+\cite{selection}, choosing $u$ to bound all multiplicity
+sums by $N^u$. The gap is Theorem~2 on the complex
+of compatible cuts in \cite{selection}. More
+explicitly, its hypothesis is
+$b_S/R_A=o(1)$ for each nonempty proper $A\subset S$,
+where $b_S\le N^uR_S$ is the low rank on side $S$.
+All these thresholds have logarithm of the form
+\eqref{threshold}. Adaptive separation gives
+\[
+                D_N(r_N)\ge
+                  (1-o(1))\,\dist(T^{\otimes N},\cL_N)^2.
+\]
+Conversely, replacing $r_N$ in the thresholds by
+$r_N/N^w$ for a fixed $w>u+a_1+1$ preserves the gap
+and \eqref{threshold}. Every tensor in the resulting
+sum space has rank at most $\sum_S b_S\le r_N$
+for large $N$. Use its best approximation to get
+the upper bound. Apply \eqref{mass} twice.
+
+For a laminar family use the same upper bound, with
+all thresholds simply $r_N/N^{u+2}$, and for the
+lower use all thresholds $R=r_N N^2$.
+We detail why arbitrary decompositions cannot do
+better here. Write $X=T^{\otimes N}$ and $X_0$ for
+its projection off $\cL_N$. Then $X_0$ is invariant
+under simultaneous permutations and every flattening
+at $S\in\cF$ has operator norm at most
+$\|X_0\|/\sqrt R$. Indeed each positive marginal
+eigenspace is invariant and all its irreducibles
+have dimension greater than $R$.
+
+Every $Y$ of rank at most $r_N$ for this family is a
+sum of mutually orthogonal tensors $Y_S$ of respective
+cut ranks at most $r_S$ with $\sum r_S\le r_N$.
+To see this, choose the original spans of the factors
+on each side $S$, of dimensions at most $r_S$, extended
+on the complement. Take these spaces successively in
+order of increasing cardinality. At each step project
+the current remainder onto the current space and
+remove that component. Project the remaining spaces
+off the same space. For a later disjoint side this
+only restricts the complement, and for a later
+containing side it changes the span there by a linear
+projection. More explicitly, one can retain the full
+complement for the disjoint case. The resulting
+projector for any later set commutes with each earlier
+one, being either on disjoint legs or supported off
+the earlier space on a nested set. Hence successive
+components are orthogonal and the final remainder
+is zero. This proves the assertion.
+It follows that
+\[
+           |\langle X_0,Y\rangle|
+             \le\sum_S \|X_0\|\sqrt{r_S/R}\|Y_S\|
+             \le \|X_0\|\|Y\|/N.
+\]
+In the infimum one may restrict to $\|Y\|\le2$.
+Testing against the unit direction of $X_0$ when
+nonzero now gives $\|X-Y\|\ge\|X_0\|-2/N$.
+Again \eqref{mass} gives the result.
+
+The only remaining case at a stated continuity point
+has $h=0$, hence a product across some permitted cut,
+all minimizing information scores zero, and $z\ne0$.
+Then the rank budget is either eventually at least
+one or eventually below one according to the sign of
+$z$, as required.
+
+For the quantile assertion, the support of $Z$ is
+the closure of the image of the Gaussian support
+subspace under the minimum. This is an interval.
+Every open interval meeting its interior has positive
+mass. Unless $Z=0$ almost surely its support is
+unbounded below, and any atom can only be at zero,
+from an identically zero coordinate. Consequently
+one can bracket $q_\epsilon$ arbitrarily closely by
+continuity points with tail probabilities strictly
+above and strictly below $\epsilon$. The same is
+true of the point mass at zero. Apply the limit
+just proved on both sides. The strict inequalities
+also handle the possible nonattainment of infima.
+\end{proof}
+
+\section{An advantage over every tree}
+
+At four sites $1,2,3,4$ place a pair on each edge
+of a cycle, using independent factors within a site.
+On every edge use the same normalized state
+$\sqrt p\,|00\rangle+\sqrt{1-p}\,|11\rangle$
+with $0<p<1$ and $p\ne1/2$. Let $h_b$ and $v_b>0$
+be the mean and variance of the information of the
+binary law $(p,1-p)$.
+
+Every cut has entropy its number of crossing edges
+times $h_b$. The six minimizing cuts correspond to
+the six choices of two edges in the cycle.
+The remaining cut crosses all four. On $T$, the
+information vector for any cut is the sum of the
+centered information vectors from its crossing edges,
+because the other pairs are pure on their own side.
+Vectors for distinct edges are orthogonal by independence
+and centering. Thus with four independent
+$X_i\sim N(0,v_b)$, the limiting minimum for the full
+family is
+\[
+                  Z=\min_{i<j}(X_i+X_j)=X_{(1)}+X_{(2)},
+\]
+the sum of the two smallest variables.
+
+A maximal laminar family contains the four singleton
+cuts and only one of the three pairings. It necessarily
+misses at least one of the six two-edge cuts.
+Its limiting minimum $Z_F$ uses only the allowed pairs
+in the above minimum. For every real $z$,
+\[
+                         \Prb(Z_F>z)>\Prb(Z>z).
+\]
+Indeed take the two variables of a missing pair very
+negative, the others sufficiently positive, and a
+small open box about those values. Only the missing
+pair has sum below $z$. The probability of the box is
+positive. All these laws have continuous strictly
+increasing distribution functions on the real line.
+There are only finitely many trees. For each fixed
+$0<\epsilon<1$ the best tree therefore requires a
+rank larger by a factor
+\[
+                            \exp(c_\epsilon\sqrt N+o(\sqrt N)),
+                   \qquad c_\epsilon>0,
+\]
+than unrestricted approximation at the same tolerance.
+This cannot happen for exact rank, by \cite{selection}.
+The distinction comes from which cuts can be used
+together for the different fluctuations of the same
+product state.
+
+\begin{thebibliography}{9}
+\bibitem{selection} Companion manuscript,
+\href{https://github.com/Jason1649/Math/blob/main/research/forced-computation/tree-selection.pdf}
+{Asymptotic partition rank is attained on a tree},
+13 December 2026.
+\bibitem{adapt} Companion manuscript,
+\href{https://github.com/Jason1649/Math/blob/main/research/forced-computation/adaptive-contractions.pdf}
+{Adaptive contractions and partition rank},
+13 December 2026.
+\end{thebibliography}
+\end{document}

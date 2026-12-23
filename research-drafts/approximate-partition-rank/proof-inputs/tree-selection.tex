@@ -1,0 +1,776 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}{Corollary}
+\newtheorem{example}{Example}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Tr}{tr}
+\DeclareMathOperator{\PR}{PR}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\Sym}{Sym}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\bS}{\mathfrak S}
+\newcommand{\br}{\underline{\mathrm{PR}}}
+\newcommand{\bd}{\partial}
+\newcommand{\dd}{\mathrm d}
+\title{Asymptotic partition rank is attained on a tree\\
+\large All orders in characteristic zero}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the exponential rate of unrestricted
+partition rank. Choose a tree on the legs and pay
+for decompositions across its edge cuts alone.
+At some fixed tree the penalty compared with all
+bipartitions, even allowing border rank on the
+unrestricted side, is polynomial in the power.
+This gives a finite formula and a characterization by
+explicit spectral points. The argument combines a
+separation theorem for invariant tensors with exactness
+of a complex indexed by compatible cuts. Alternating
+exchanges between different products of Schur tests
+allow us to test incompatible trees without ever
+requiring a common eigenvector for crossing cuts.
+For approximation with fixed nonzero Hilbert error we
+obtain a different formula and an exponential strong
+converse.
+\end{abstract}
+
+\section{Exact rank and the formula}
+
+Fix $d\ge2$ and a nonzero tensor $T$ in the product
+$V=\bigotimes_{i=1}^d V_i$ of finite-dimensional spaces.
+Distinguish the last leg and use
+\[
+                 \cA=\{S:\varnothing\ne S\subseteq[d-1]\}
+\]
+to represent the nontrivial bipartitions $S|S^c$.
+The notation $V_S$ denotes the product of spaces
+on $S$. A product across $S$ means $u\otimes v$ in
+$V_S\otimes V_{S^c}$. The partition rank $\PR$ is the
+least number of products in a sum for $T$, allowing
+all choices of $S$. The border rank $\br$ below always
+means border \emph{partition} rank, using Zariski closure
+over the algebraic closure. Tensor powers group
+corresponding legs. We write $\PR_F$ when restricting
+the allowed cuts to $F\subseteq\cA$.
+
+Call cuts compatible when their oriented sides are
+disjoint or nested, and call a family of pairwise
+compatible cuts a face. These are exactly the laminar
+families. Maximal faces are called trees. A face has a
+tree realization by taking its sets ordered by inclusion,
+adding $[d]$ as root, and putting each leg at the least
+set containing it. The cuts are exactly the edges
+connecting sets to their parents. A maximal face is
+a binary unrooted tree with the original legs as leaves
+(with the single-edge convention for $d=2$).
+
+\begin{theorem}[Tree selection]\label{main}
+In characteristic zero there is a fixed tree $F_*$ and
+a number $\alpha=\alpha(T)$ such that for some constant
+$C$ and all $N\ge1$
+\begin{equation}\label{comparison}
+ \frac{\alpha^N}{(N+1)^C}
+   \le \br(T^{\otimes N})
+   \le \PR(T^{\otimes N})
+   \le \PR_{F_*}(T^{\otimes N})
+   \le (N+1)^C\alpha^N .
+\end{equation}
+In particular the $N$th roots have a limit. Write $F_{F,w}$
+for the tree functional at a distribution $w$ on the edges
+of a tree $F$, defined just below. Then
+\begin{equation}\label{formula}
+             \alpha=\min_{F\ \mathrm{tree}}\ \min_w F_{F,w}(T).
+\end{equation}
+\end{theorem}
+
+Here is the finite description of \eqref{formula}
+from \cite{tree}. Use the minimal realization of $T$
+on $F$, with an edge space of dimension the flattening
+rank at each edge, and dual spaces at the two ends.
+For a subtree $S$ take its support in $V_S$, the image
+of $T$ under contractions on $S^c$. It is contained
+in the tensor product of the supports for its children
+and the spaces of legs attached directly at $S$.
+These inclusions, and $T$ at the root, are the vertex
+tensors. Choose bases on each edge over the algebraic
+closure, using the dual basis at the opposite end.
+A labeling gives the same label to the two ends of
+each edge. It is allowed if at every vertex the selected
+coefficient in the product of the attached leg spaces
+is nonzero. For a probability law on allowed labelings
+write $p_S$ for its marginal at edge $S$, and $H$
+for Shannon entropy with natural logarithms. Then
+\[
+ \log F_{F,w}(T)
+     =\min_{\text{edge bases}}\max_{\text{laws}}
+                         \sum_{S\in F} w_S H(p_S).
+\]
+Only finitely many support patterns enter this
+optimization. Equivalently
+\begin{equation}\label{finite}
+        \log\alpha
+             = \min_{F,\ \text{edge bases}}
+                              \max_{\text{laws}}\min_{S\in F}H(p_S)
+\end{equation}
+by minimax on each support pattern. By \cite{tree},
+these functionals are spectral points, additive under
+direct sums, multiplicative under products, normalized
+on diagonal tensors and monotone under local maps.
+Over $\C$ they are the upper quantum functionals for
+laminar distributions. This answers in characteristic
+zero the spectral characterization problem for
+asymptotic partition rank discussed in \cite[Section 3]{alp}.
+It also implies supermultiplicativity and superadditivity
+of the resulting asymptotic rank.
+
+The upper bound in \eqref{comparison} is immediate
+from \eqref{finite}. Use the minimizing tree and bases.
+Group the powered network by the histograms of the edge
+words. A nonzero group has a contributing labeling word,
+whose empirical law gives the histograms. The rank at each
+edge is at most the corresponding multinomial coefficient.
+Assign the group to an edge of minimum histogram entropy.
+There are polynomially many groups. Descent costs a fixed
+factor over the original field, since the chosen bases
+are defined over a fixed finite extension. Expand one
+side of each product in an extension basis and apply a
+linear functional taking one to one.
+
+The lower bound is the subject of this paper.
+It suffices to prove it over $\C$. Indeed one can embed
+a finitely generated field of definition into $\C$.
+Existence of each support pattern is a system of
+polynomial equations and inequations. Border rank is
+also unchanged under algebraically closed extension,
+by elimination applied to finitely many polynomial maps
+giving sums of products. Both data therefore agree.
+A separate argument for four legs in \cite{four} uses
+only direct sums of the three pairing spaces on large
+singleton blocks. In general we must account for their
+intersections in all degrees.
+
+\section{Low channels on cuts}
+
+For the remainder work over $\C$ and use unitary actions.
+Let a compact group $G$ act on each of $d$ Hilbert spaces
+$U_i$, and write $U=\bigotimes_i U_i$. For each $S\in\cA$
+choose a threshold $R_S>0$ and let $Q_S$ project on the
+sum of isotypic spaces in $U_S$ for irreducibles of dimension
+at most $R_S$. Extend it by identity on all other legs.
+Write $b_S$ for its rank \emph{on $U_S$}. Projectors for
+compatible sets commute. Indeed when the sets are nested,
+the projector for the smaller commutes with the diagonal
+action on the larger. Put
+\[
+                \cL=\sum_{S\in\cA} \im Q_S.
+\]
+Only membership in this sum is required. The projectors
+on the individual cuts need not commute.
+
+We use two results about these spaces. The first passes
+from an arbitrary decomposition to membership. The second
+resolves the ambiguity inside a sum of low channels.
+We state the first in the particular parameter range needed.
+
+\begin{prop}[Adaptive separation, \cite{adapt}]\label{adaptive}
+Keep $d$ fixed as $N\to\infty$. Let $r\ge1$, $u\ge1$
+with $u$ fixed, and take
+\[
+      R_S=r N^{a_{|S|}},\quad a_{d-1}\ge2,\qquad
+                a_{j-1}\ge2a_j+2u+2\quad(2\le j\le d-1)
+\]
+for fixed exponents. Assume $b_S\le N^u R_S$.
+Then for any invariant tensor $X\in U$
+\begin{equation}\label{dist}
+        \inf_{\PR(Y)\le r}\|X-Y\|^2
+              \ge (1-O(1/N))\,\dist(X,\cL)^2.
+\end{equation}
+In particular, for large $N$, $\br(X)\le r$ implies
+$X\in\cL$.
+\end{prop}
+
+The key point in \cite{adapt} is to subtract the
+orthogonal projection onto $\cL$ and work relative
+to the remaining norm. The subtracted vectors can
+then be arbitrarily large. One kills their spaces by
+projecting successive Gaussian vectors off the
+evaluated factors of all the cuts ending at that leg.
+A coupling reduces the cost of these dependent changes
+to simultaneous fourth moments of the original
+independent vectors. The larger thresholds on proper
+subsets make those moments small. No regularity of the
+decomposition is assumed.
+
+For the second result consider a sequence of groups
+and representations with
+\begin{equation}\label{ratio}
+           b_S/R_A=o(1)\qquad(\varnothing\ne A\subsetneq S,\ S\in\cA).
+\end{equation}
+This includes the parameters of Proposition~\ref{adaptive}.
+We first record how two incompatible cuts overlap.
+Write $P^\perp=I-P$ for a projection.
+
+\begin{lemma}\label{angle}
+Suppose $S,F$ cross. Put $A=S\setminus F$, $B=F\setminus S$.
+Then
+\[
+              \| Q_S Q_F Q_A^\perp Q_B^\perp\|_{\op}
+                  \le \sqrt{\frac{b_S b_F}{R_A R_B}}.
+\]
+\end{lemma}
+\begin{proof}
+Use the method of \cite{pairs}. All operators here
+preserve the decomposition of $U_A$ and $U_B$ into
+individual irreducible copies, since they act on
+each such group of legs through simultaneous group
+operators or identities. Restrict to a copy on each
+of dimensions $n_A>R_A$, $n_B>R_B$.
+Write $C=S\cap F$. The range of $Q_S$ on the chosen
+$A$ copy times $U_C$ has an orthonormal basis
+$x_p$ of length at most $b_S$, and the range for
+$Q_F$ on $U_C$ times the chosen $B$ copy has a
+basis $y_q$ of length at most $b_F$.
+The marginal of the first projector on the $A$ copy
+is scalar by Schur's lemma, at most $b_S/n_A$ times
+identity. Similarly the second marginal on the $B$
+copy is at most $b_F/n_B$ times identity.
+
+The overlap of the two ranges extended by the unused
+legs has matrix from $(a,q)$ to $(p,b)$ with entries
+\[
+                     \sum_c\overline{x_p(a,c)}\,y_q(c,b).
+\]
+First map $(a,q)$ to $(p,c,q)$ by the first matrix,
+then $(p,c,q)$ to $(p,b)$ by the second. The squared
+operator norms of these two maps are the operator
+norms of the two marginals, up to conjugation.
+The asserted product bound follows on each block.
+\end{proof}
+
+\section{The complex of compatible cuts}\label{complex}
+
+Choose any total order of $\cA$. For a face $M$ put
+$U(M)=\bigcap_{S\in M}\im Q_S$, $U(\varnothing)=U$.
+Form
+\[
+   C_k=\bigoplus_{\substack{M\ {\rm face}\\|M|=k}} U(M).
+\]
+The boundary $\bd:C_k\to C_{k-1}$ deletes one set at a
+time by inclusion, with sign $(-1)^{j-1}$ for deletion
+of the $j$th member of the ordered face. Thus $\bd^2=0$,
+and $\bd C_1=\cL$.
+
+\begin{theorem}\label{complexthm}
+Under \eqref{ratio}, for all sufficiently late members
+of the sequence the complex is exact in every positive
+degree. The same holds on the subspaces of $G$-invariants.
+Moreover
+\begin{equation}\label{gap}
+                      \sum_S Q_S\ \ge\ c_d P_{\cL},
+\end{equation}
+where $P_{\cL}$ is orthogonal projection and $c_d>0$
+depends only on $d$.
+\end{theorem}
+\begin{proof}
+Give the deletion of $S$ the additional weight
+$t_S=\gamma^{|S|}$ for a sufficiently small fixed
+$0<\gamma<1$ depending only on $d$, and call the new
+boundary $D$. This is conjugation of the old complex by
+scalar changes of basis on each face with factors
+$\prod_{S\in M}t_S$. In particular $D^2=0$.
+
+On $C_k$, $k>0$, consider $D^*D+DD^*$. Its diagonal
+quadratic form on $u=(u_M)$ is the sum of the following
+terms, with $M$ ranging over the $k$-faces:
+\begin{equation}\label{diagonal}
+ L_M=\sum_{S\in M}t_S^2\|u_M\|^2+
+   \sum_{\substack{A\notin M\\M\cup\{A\}\ {\rm face}}}
+                              t_A^2\|Q_A u_M\|^2 .
+\end{equation}
+The adjoint to inclusion into $U(M)$ from $U(M\cup\{A\})$
+is indeed $Q_A$ there, by compatibility.
+Only faces differing by one replacement contribute
+off-diagonal terms. For $M=J\cup\{S\}$ and
+$M'=J\cup\{F\}$ with $S,F$ compatible these cancel.
+In fact the route deleting then adding and the route
+adding then deleting have opposite signs and the same
+inner product, since $Q_S,Q_F$ commute with one another
+and with the projections for $J$. For crossing $S,F$
+only the first route exists. Its absolute contribution
+per ordered pair is
+\[
+                      t_S t_F|\langle u_M,u_{M'}\rangle|.
+\]
+
+Put $A=S\setminus F$, $B=F\setminus S$. Both are
+compatible with every member of $M$ and $M'$.
+To see this, a set compatible with $S,F$ can contain
+both, lie in one of their three disjoint regions, or
+be disjoint from both. In particular
+\[
+        t_A\|Q_A u_M\|\le L_M^{1/2},\qquad
+        t_B\|Q_B u_{M'}\|\le L_{M'}^{1/2}
+\]
+whether or not $A,B$ already belong to the respective
+faces. Split the inner product by the commuting
+projections
+$Q_A,\ Q_A^\perp Q_B,\ Q_A^\perp Q_B^\perp$.
+For the first part use $t_S/t_A\le\gamma$.
+For the second use $t_F/t_B\le\gamma$. On the remaining
+part Lemma~\ref{angle} and \eqref{ratio} apply.
+The off-diagonal contribution per ordered pair is
+thus bounded by
+\[
+                        (2\gamma+o(1))\sqrt{L_M L_{M'}}.
+\]
+The number of faces depends only on $d$. Choose
+$\gamma$ so small that eventually the total off-diagonal
+cost is at most half the diagonal. The Laplacian
+is then at least $\gamma^{2(d-1)} I/2$ in each
+positive degree.
+
+A vector in $\ker D$ orthogonal to the preceding
+image would have zero Laplacian, proving exactness.
+Taking invariants preserves it by averaging. At degree
+one restrict to $(\ker D)^\perp$ for $D:C_1\to C_0$.
+There the contribution from $DD^*$ through $C_2$
+vanishes. Thus the positive spectrum of $D^*D$ is
+bounded below by the same constant. On $C_0$ we have
+$DD^*=\sum_S t_S^2 Q_S$ with image $\cL$, giving
+\eqref{gap}.
+\end{proof}
+
+The weight calculation has a specific purpose. An
+overlap of two crossing spaces may have norm close
+to one. The only part for which the small-angle
+estimate fails is already accounted for by smaller
+compatible cuts. Their larger weights pay for that
+part. This is also why the chain groups need only
+contain faces.
+
+\section{A choice of tests at each face}\label{tests}
+
+Return to tensor powers of $V$. The group $\bS_n$
+acts diagonally on $n$ copies, and a projector on a
+side $S$ uses the group acting on those legs alone.
+We use the same conventions on duals in all pairings.
+Every representation here has only polynomially many
+irreducible copies for each fixed side. Indeed in
+$V_S^{\otimes n}$ only partitions $\lambda\vdash n$
+of at most $\dim V_S$ rows occur, with multiplicities
+bounded by the Weyl dimension formula. The hook formula
+and the multinomial estimates give
+\begin{equation}\label{dim}
+  (n+1)^{-O(1)}\exp(nH(\lambda/n))
+           \le \dim[\lambda]\le\exp(nH(\lambda/n)).
+\end{equation}
+In fact the hook formula for bounded row number differs
+from the corresponding row multinomial by a factor
+between inverse polynomial and one.
+
+A test of degree $m$ is an element of $(V^*)^{\otimes m}$
+taking value one on $T^{\otimes m}$. Products are on
+different groups of copies. Say that a test has shape
+$\lambda$ at $S$ if it lies in that isotypic component.
+For a face $M$, tests can have specified shapes on all
+its cuts, since the projectors commute there. Such a
+list is present precisely when the corresponding joint
+projection of $T^{\otimes m}$ is nonzero.
+
+For two probability vectors write $q\preceq p$ for
+majorization, i.e.\ the first $j$ entries after decreasing
+rearrangement sum to no more for $q$ than for $p$ at
+each $j$, padding by zeros if needed. We recall the
+following consequences of the tree results.
+
+\begin{lemma}\label{testslemma}
+Let $h=\log\alpha$. There is a fixed $m\ge1$ and, for
+every face $M$ including the empty face, a finite list
+of tests of degree $m$ with specified shapes on $M$.
+There is a probability law on this list such that
+for each $S\in M$ the mean normalized shape
+$p^M_S$ satisfies $H(p^M_S)\ge h$.
+\end{lemma}
+\begin{proof}
+Extend $M$ to a tree $F$. In every sufficiently large
+degree $n$ there must be a present list with each
+entropy at least $h-\epsilon$, for any fixed
+$\epsilon>0$. Otherwise resolve the identity in all
+the commuting central projectors. Each nonzero term
+then has a cut in $F$ with rank at most a polynomial
+times $e^{n(h-\epsilon)}$ by \eqref{dim}.
+There are polynomially many lists, contradicting the
+lower bound for this tree in \cite[Theorem 2]{tree}.
+
+We use the threshold theorem of \cite{shapes} to keep
+the test degree bounded. The region of descending
+probability lists that dominate some limit of present
+normalized lists on $F$ is a rational polytope. Its
+rational points each dominate a present normalized
+list in finite degree. A limit from the preceding
+paragraph is a member, and can be expressed as a
+mixture of its finitely many vertices. Choose the
+finite-degree tests at these vertices. Their mean
+normalized shapes are dominated by the corresponding
+mixture of vertices, hence have at least the required
+entropies by Schur concavity.
+
+For a common multiple of the degrees, concatenate copies
+of a test. On any given cut all resulting shapes are
+dominated by the sum of the factor shapes, by
+Littlewood--Richardson branching. Indeed a highest
+weight in the product is dominated by the sum of the
+highest weights. Jointly resolving the projectors on
+$F$ must give some term with nonzero value, which can
+be normalized to a test. Its normalized shapes are
+dominated by the original ones. Take the same common
+multiple for the finitely many faces.
+\end{proof}
+
+Only the polynomial error in Theorem~\ref{main}
+requires the threshold theorem. For the limit alone
+one can use just the first paragraph of the proof at
+one common degree and replace $h$ by $h-\epsilon$ in
+the construction below.
+
+Fix $N=pm+t$, $0\le t<m$. For each face $M$ arrange
+a sequence of $p$ tests $f^M_1,\ldots,f^M_p$ from the
+list of Lemma~\ref{testslemma} with every prefix of length
+$l$ using each type $j$ a total of $lc_j+O(1)$ times,
+where $c_j$ is its probability. To do so, sort all
+events $s/c_j$ for integers $s\ge1$ and $c_j>0$,
+breaking ties arbitrarily. The total number of events
+by time $z$ is $z+O(1)$, proving the count. Any interval
+of positions thus has bounded discrepancy.
+Use one common test $g$ of degree $t$, the $t$th
+power of a linear form taking value one on $T$.
+
+\begin{lemma}[Interval products]\label{interval}
+Fix any constant $K$. Use at most $K$ disjoint intervals
+of positions in $[p]$, omitting at most $K$ positions.
+On each interval take the tests at those positions
+from one face, with the face allowed to change between
+intervals. Multiply the resulting tests and $g$.
+If all the faces used contain $S$, this product has
+support only on irreducibles at $S$ of dimension
+\[
+                            > e^{Nh}/N^v
+\]
+for some fixed $v$ and all sufficiently large $N$.
+\end{lemma}
+\begin{proof}
+Every resulting shape is dominated by the sum of the
+chosen shapes, including a one-row upper bound for $g$,
+by the same branching rule. After normalization the
+latter sum is within $O(1/N)$ per row of a convex
+combination of the $p^M_S$ for the faces used. Use
+the interval lengths as weights. By concavity and the
+modulus of continuity of $-x\log x$, its entropy is
+at least $h-O(\log N/N)$. The total degree is
+$N-O(1)$. Apply \eqref{dim}, increasing $v$ for a
+strict inequality. The argument is unchanged by
+permuting the blocks or averaging over such permutations.
+\end{proof}
+
+\section{Exchanging an entire family of tests}\label{exchange}
+
+Set $K=\max |M|$ over faces and use
+Lemma~\ref{interval} with $K+1$. If $\alpha=1$ the
+lower bound is immediate. Otherwise take
+\[
+              r=e^{Nh}/N^w,\qquad R_S=r N^{a_{|S|}},
+\]
+where $u$ bounds the multiplicities as in
+Proposition~\ref{adaptive} in all degrees up to $N$,
+the exponents satisfy that proposition and $w>v+a_1$.
+In particular $R_S<e^{Nh}/N^v$ at every cut and
+$r\ge1$ eventually. Use these \emph{same absolute
+thresholds} in degrees $n_j=N-jm$ for $0\le j\le K$.
+Theorem~\ref{complexthm} applies in all these degrees.
+Write $C_k(n)$ now for the complex at degree $n$
+restricted to invariants for the simultaneous action
+of $\bS_n$. Thus $C_0(n)$ is the symmetric tensor
+space on $n$ copies of $V$.
+
+Let $E=(V^*)^{\otimes m}$ and
+$I=\{\ell\in E:\ell(T^{\otimes m})=0\}$.
+A contraction by $\ell\in E$ on one block of $m$
+copies maps each $C_k(n_j)$ to $C_k(n_{j+1})$.
+Indeed, restriction of any $[\lambda]$ from $\bS_n$
+to $\bS_{n-m}$ can have no constituent of dimension
+greater than $\dim[\lambda]$, and contraction
+intertwines the permutations on the remaining copies
+on any side. The simultaneous invariance persists.
+Contractions commute on symmetric tensors, by exchanging
+the two blocks, and they commute with $\bd$.
+
+For an alternating $q$-linear map $Y$ on $I$ with
+values in such a chain group, define
+\begin{equation}\label{delta}
+ (\delta Y)(\ell_1,\ldots,\ell_{q+1})
+      =\sum_{j=1}^{q+1}(-1)^{j-1}\,
+         \ell_j\mathbin{\lrcorner}
+           Y(\ell_1,\ldots,\widehat\ell_j,\ldots,\ell_{q+1}).
+\end{equation}
+We have $\delta^2=0$ and $\bd\delta=\delta\bd$.
+
+Suppose $\br(T^{\otimes N})\le r$. By
+Proposition~\ref{adaptive}, $T^{\otimes N}\in\cL$.
+Average over $\bS_N$ to obtain
+$Y_1\in C_1(N)$ with $\bd Y_1=T^{\otimes N}$.
+The ambiguity in this decomposition can be carried
+to the next dimension. More precisely there are maps
+\begin{equation}\label{lifts}
+      Y_{j+1}:\bigwedge^j I\longrightarrow C_{j+1}(n_j),
+                 \qquad \bd Y_{j+1}=\delta Y_j
+                         \quad(1\le j<K),
+               \qquad \delta Y_K=0 .
+\end{equation}
+For $j=1$, $\bd\delta Y_1=\delta(T^{\otimes N})=0$ by
+the definition of $I$. Subsequently
+$\bd\delta Y_j=\delta^2 Y_{j-1}=0$. Apply
+Theorem~\ref{complexthm} to lift linearly, with the
+top kernel zero. These assertions include the case
+$K=1$.
+
+We construct dual tests for this lifting procedure.
+Use ordinary products of block tests in $\Sym E$.
+They are evaluated by assigning the blocks to disjoint
+sets of $m$ copies, also including the common padding
+$g$. Their ordering is immaterial on an invariant
+tensor. Define the Koszul differential
+\[
+  \dd:\bigwedge^k I\otimes\Sym^{p-k}E\longrightarrow
+                 \bigwedge^{k-1}I\otimes\Sym^{p-k+1}E
+\]
+by deleting a wedge factor at position $j$ with sign
+$(-1)^{j-1}$ and multiplying that factor into the
+symmetric product. In the indicated pairings this is
+dual to $\delta$ in \eqref{delta}. In particular,
+pairing $\dd P$ with $Y_k$ equals pairing $P$ with
+$\delta Y_k$, component by component. Padding always
+stays in the evaluated product.
+
+For an ordered list of $k+1$ faces
+$\sigma=(M_0,\ldots,M_k)$ write $f^l_i=f_i^{M_l}$.
+Define
+\begin{equation}\label{simplex}
+ P[\sigma]=\sum_{1\le j_1<\cdots<j_k\le p}
+     \bigwedge_{l=1}^k(f^l_{j_l}-f^{l-1}_{j_l})
+       \ \otimes\
+      \prod_{l=0}^k\ \prod_{j_l<i<j_{l+1}} f^l_i ,
+       \qquad j_0=0,\quad j_{k+1}=p+1 .
+\end{equation}
+Every difference lies in $I$. For $k=0$ this is the
+ordinary product of the sequence of one face.
+
+\begin{lemma}\label{simplexlemma}
+For $k\ge1$,
+\[
+        \dd P[M_0,\ldots,M_k]
+            =\sum_{l=0}^k(-1)^l
+                 P[M_0,\ldots,\widehat M_l,\ldots,M_k].
+\]
+\end{lemma}
+\begin{proof}
+For the differential term deleting the $l$th wedge
+factor fix all positions except $j_l$. The sum over
+$j_{l-1}<j_l<j_{l+1}$ telescopes. It replaces the
+interval by the product from sequence $l$ minus the
+product from sequence $l-1$, with sign $(-1)^{l-1}$.
+The endpoint terms omit the first and the last
+sequence with the asserted signs. At an interior face
+$M_l$, the two contributions omitting its interval
+have the same sign $(-1)^l$. Their surviving difference
+at the joint position is the sum of the changes from
+$l-1$ to $l$ and from $l$ to $l+1$, hence the change
+from $l-1$ to $l+1$. This gives exactly the stated
+formula including consecutive switch positions.
+\end{proof}
+
+For a face $M$ of size $k$ let $P_M$ be the alternating
+sum of \eqref{simplex} over all orders of adding its
+members starting at $\varnothing$, ending at $M$,
+with sign the sign of that ordering. In particular
+$P_\varnothing$ is the product from the empty face.
+Deleting an interior face gives opposite contributions
+from interchanging the two adjacent additions.
+Deleting the last face yields the negative of the
+signed boundary sum on the tests. Indeed moving the
+$j$th member to the last place gives sign $(-1)^{k-j}$
+and the deletion has sign $(-1)^k$. We obtain
+\begin{equation}\label{testchain}
+      \dd P_M=E_M-\sum_{S\in M}(-1)^{\mathrm{pos}_M(S)-1}
+                                      P_{M\setminus\{S\}},
+\end{equation}
+where $E_M$ consists of the terms deleting the initial
+empty face.
+
+The decisive property is
+\begin{equation}\label{ann}
+                       \langle E_M,(Y_k)_M\rangle=0 .
+\end{equation}
+Here we evaluate the wedge against the alternating map
+and the remaining product with $g$ against its tensor
+value. In each term of $E_M$ all the faces used in
+the intervals contain the same cut, the first one
+added in that order. At most $k-1$ positions were
+omitted. By Lemma~\ref{interval} the evaluating product
+has only dimensions above the threshold at this cut.
+Every tensor in the $M$ component is in its low space.
+This proves \eqref{ann}.
+
+Finally sum \eqref{testchain} paired with $Y_k$ over
+all $k$-faces. Use \eqref{ann} and the duality just
+proved to get
+\begin{equation}\label{pairing}
+ \sum_{|J|=k-1}\langle P_J,(\bd Y_k)_J\rangle
+            =-\sum_{|M|=k}\langle P_M,(\delta Y_k)_M\rangle .
+\end{equation}
+At $k=1$ the left side is exactly one, since each test
+takes value one on its block of copies of $T$.
+By \eqref{lifts} the right side is the negative of
+the next left side, until at $k=K$ it is zero.
+This contradiction proves Theorem~\ref{main}.
+
+Notice what was exchanged. A degree-one relation
+expresses equality of the values of two tests on a
+pure power. At higher degrees we retained the changes
+of these relations under successive replacements.
+It is the full family of these changes that distinguishes
+the individual compatible contributions within one
+invariant sum.
+
+\section{Fixed-error approximation}
+
+For a complex unit tensor $T$ use Hilbert norm and set
+\[
+ h_0=\min_{S\in\cA} H(\rho_S(T)),\qquad
+             \rho_S(T)=\Tr_{S^c}(TT^*).
+\]
+Here $H$ takes the entropy of the eigenvalue list.
+Define
+\[
+       D_N(a)=\inf_{\PR(Y)\le e^{Na}}\|T^{\otimes N}-Y\|^2 .
+\]
+\begin{theorem}\label{strong}
+For $0\le a<h_0$ one has $D_N(a)\ge1-e^{-\Omega(N)}$.
+For $a>h_0$ one has $D_N(a)\le e^{-\Omega(N)}$.
+Thus for every fixed norm tolerance in $(0,1)$ the
+limiting $N$th root of the required partition rank
+is $\exp(h_0)$.
+\end{theorem}
+\begin{proof}
+For the upper bound use the Schmidt decomposition at
+a minimizing cut. The squared coefficients in the power
+are the product distribution of its nonzero
+eigenvalues. Keep the words of probabilities at least
+$e^{-Na}$, leaving exponentially little mass by the
+large deviation bound for sums of independent bounded
+self-informations.
+
+For the lower bound fix $a<b<h_0$. In
+Proposition~\ref{adaptive} take the parameter there
+to be $\lceil e^{cN}\rceil$ for a fixed sufficiently
+small $c>0$, and $r=e^{Na}$. One may use $u=1$
+for large $N$ since the multiplicities are polynomial
+in the copy count. Take $c$ so small that all the
+resulting $b_S$ are at most $e^{Nb}$. Then
+\eqref{dist} incurs exponentially small relative error,
+and the ratios in \eqref{ratio} tend to zero.
+For any projector of rank at most $e^{Nb}$ on the
+side $S$ the mass captured from $\rho_S(T)^{\otimes N}$
+is exponentially small. Indeed choose $b<b'<h_0$.
+The total mass of eigenvalues greater than $e^{-Nb'}$
+is exponentially small by the same deviation bound.
+The remaining eigenvalues contribute at most
+$e^{N(b-b')}$. Apply this to each $Q_S$. The gap
+\eqref{gap} gives
+\[
+            \|P_{\cL} T^{\otimes N}\|^2
+               \le c_d^{-1}\sum_{S\in\cA}
+                         \|Q_S T^{\otimes N}\|^2
+               \le e^{-\Omega(N)} .
+\]
+Now apply \eqref{dist}.
+\end{proof}
+
+Even for two legs the fixed-error exponent can be
+strictly below the exact one. A nonuniform positive
+Schmidt distribution has entropy strictly below
+the logarithm of its support size. For many legs the
+theorem rules out an exponential advantage in
+fixed-error approximation from mixing different cuts.
+In particular for any unit tensor obtained from $T$
+by local linear maps and normalization, the minimum
+cut entropy of that tensor is a lower bound on
+$\log\alpha(T)$, by monotonicity of exact partition
+rank under local maps. The same holds per copy after
+arbitrary local maps on powers.
+
+\begin{example}[The determinant]
+Let $T$ be the alternating determinant tensor on $d$ legs
+of dimension $d$. On a side of size $s$ its normalized
+reduced matrix is the normalized projector on
+$\bigwedge^s \C^d$. Indeed grouping permutation terms by
+the subset of columns on that side gives orthogonal
+alternating vectors on both sides with equal Schmidt
+coefficients. The least entropy is $\log d$. Thus the
+asymptotic partition rank is exactly $d$ by the singleton
+upper bound and Theorem~\ref{strong}. In particular for
+$d=4$ the value is four even though the one-copy
+partition rank is three \cite{det}. More quantitatively,
+Theorem 1 of \cite{adapt} gives
+\[
+    \br(T^{\otimes N})\ge
+        \left(\frac12\sum_{s=1}^{d-1}
+                     \binom{d}{s}^{1-N}\right)^{-1}.
+\]
+This uses all the marginals and loses only a constant
+factor from $d^N$ for fixed $d$.
+\end{example}
+
+\begin{thebibliography}{9}
+\bibitem{det} A. Lampert and G. Moshkovitz,
+\emph{Slice Rank and Partition Rank of the Determinant},
+2026.
+\bibitem{alp} J. Alman, B. Li and K. Pratt,
+\href{https://arxiv.org/abs/2604.01386}
+{The edge of the asymptotic spectrum of tensors}, 2026.
+\bibitem{adapt} Companion manuscript,
+\href{https://github.com/Jason1649/Math/blob/main/research/forced-computation/adaptive-contractions.pdf}
+{Adaptive contractions and partition rank},
+13 December 2026.
+\bibitem{pairs} Companion manuscript,
+\href{https://github.com/Jason1649/Math/blob/main/research/operational-physics/pair-projections.md}
+{Simultaneous contraction for all pair cuts},
+13 December 2026.
+\bibitem{four} Companion manuscript,
+\href{https://github.com/Jason1649/Math/blob/main/research/forced-computation/four-partitions.pdf}
+{Asymptotic partition rank in order four},
+13 December 2026.
+\bibitem{shapes} Companion manuscript,
+\href{https://github.com/Jason1649/Math/blob/main/research/forced-computation/tree-spectra.md}
+{Simultaneous Schur shapes on a tree}, 13 December 2026.
+\bibitem{tree} Companion manuscript,
+\href{https://github.com/Jason1649/Math/blob/main/research/forced-computation/tree-prices.pdf}
+{The price of a tensor on a tree}, 13 December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,406 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}{Corollary}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Tr}{tr}
+\DeclareMathOperator{\PR}{PR}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\op}{op}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\HS}{\mathrm{HS}}
+\title{Adaptive contractions and partition rank\\
+\large A stable-rank inequality and exact separation of invariant tensors}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+If every flattening of a complex tensor has high stable
+rank, its distance from tensors of small partition rank is
+large. We prove a dimension-independent bound by projecting
+independent Gaussian vectors successively off the factors
+one needs to kill. A coupling compares all the changes with
+contractions against the original independent vectors.
+For invariant tensors there is a much stronger conclusion.
+When representation multiplicities are polynomial,
+arbitrary approximations by partition rank can be replaced
+by sums of low isotypic components on the cuts, with only
+polynomial growth in rank and arbitrarily small relative
+loss of accuracy. This includes exact and border rank.
+The contributions to be absorbed can have unbounded norm.
+\end{abstract}
+
+\section{A lower bound without symmetry}
+
+Let $V_1,\ldots,V_d$ be complex Hilbert spaces of finite
+dimension, $d\ge2$, and put $V_S=\bigotimes_{i\in S}V_i$.
+Orient the nontrivial cuts by using
+$\cA=\{S:\varnothing\ne S\subseteq[d-1]\}$.
+A product at $S$ is a tensor in
+$V=V_{[d]}$ of the form $u_S\otimes v_{S^c}$.
+Partition rank $\PR$ is the least number of such products
+in a sum, allowing arbitrary choices of the cuts.
+Use Hilbert tensor norms. For $T\in V$ let
+$\rho_S(T)$ denote the partial trace of $TT^*$ on $S$,
+meaning the trace over $S^c$. This is a positive matrix
+on $V_S$ of trace $\|T\|^2$.
+For $T$ of norm one put
+\[
+                   \pi_S(T)=\Tr(\rho_S(T)^2).
+\]
+It is at most $\|\rho_S(T)\|_{\op}$, the reciprocal
+stable rank of this flattening.
+
+\begin{theorem}\label{basic}
+If $\|T\|=1$ and $\PR(Y)\le r$, then
+\[
+    \|T-Y\|\ \ge\ 1-\Delta^{1/2},\qquad
+    \|T-Y\|^2\ \ge\ 1-4\Delta,\qquad
+    \Delta=\left(r\sum_{S\in\cA}\pi_S(T)\right)^{1/2}.
+\]
+Consequently the border partition rank of $T$ is at least
+$\left(\sum_{S\in\cA}\pi_S(T)\right)^{-1}$, hence at least
+the minimum stable rank of its flattenings divided by
+$2^{d-1}-1$.
+\end{theorem}
+
+We prove a contraction identity first. For a collection
+of columns indexed by an auxiliary orthonormal basis, we
+regard the entire collection as a tensor $Z$ on the physical
+legs of a set $S$ with an extra index that is always traced
+out when forming $\rho_A(Z)$ on $A\subseteq S$. In particular
+the marginal on $S$ itself is the sum of the column outer
+products. A single tensor uses one column.
+Let $x_i$ be independent standard complex Gaussian vectors
+on $V_i$, with covariance identity. Contract by $x_i^*$.
+For $i\in S$ let $B_i(Z)$ be the matrix obtained by
+contracting $Z$ on $S\cap[i-1]$ and taking $V_i$ as
+row space, all remaining legs and the auxiliary index as
+columns. The dependence on the original Gaussian sample
+is implicit.
+
+\begin{lemma}[Contraction identity]\label{wick}
+For two collections $Z,Z'$ on $S,F$ with $i\in S\cap F$,
+\begin{equation}\label{wickeq}
+  \E\|B_i(Z)^*B_i(Z')\|_{\HS}^2
+     =\sum_{J\subseteq S\cap F\cap[i-1]}
+          \Tr\big(\rho_{J\cup\{i\}}(Z)
+                       \rho_{J\cup\{i\}}(Z')\big).
+\end{equation}
+In particular the expectation of
+$\Tr((B_i(Z)B_i(Z)^*)^2)$ is the sum of the corresponding
+squared marginal norms.
+\end{lemma}
+\begin{proof}
+Use two copies of the contraction, one for each tensor
+outer product. Taking the trace of the product on $V_i$
+swaps their two $i$ indices. On contracted legs occurring
+in just one tensor the second moment gives identity.
+On each earlier common leg the fourth moment is
+\[
+             \E (xx^*)^{\otimes2}=I+\mathrm{Swap},
+\]
+by the complex Gaussian moment rule. Choose the swap on
+$J$ and identity on the other common legs. After tracing,
+the swaps on $J\cup\{i\}$ give precisely the displayed
+term. The auxiliary indices are never swapped.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{basic}]
+For each summand of $Y$ fix its factor $u_S$ on the
+oriented side. Process the legs $1,\ldots,d-1$ in order.
+At $i$ evaluate all factors with $\max S=i$ using the
+previously chosen $x'_j$ on their earlier legs. Let $P_i$
+project onto the span of the resulting vectors on $V_i$.
+Choose
+\[
+                      x'_i=(I-P_i)x_i .
+\]
+Then $P_i$ depends only on the past and has rank at most
+the number $r_i$ of factors with endpoint $i$. Contracting
+against this sequence kills $Y$ identically.
+
+For any tensor $Z$ let $Z_{\le i}$ and $Z'_{\le i}$
+denote the contractions up through leg $i$ against the
+original and the modified vectors, respectively.
+In this notation the prime indicates the sampling rule.
+Conditioning on the past, contraction by $(x'_i)^*$
+is contractive in mean square. Thus the modified complete
+contraction of $T-Y$ has expected squared norm at most
+$\|T-Y\|^2$. On the other hand for $Z=T$, the expected
+squared norm lost at step $i$ is
+$\E\|P_i B'_i(T)\|_{\HS}^2$,
+where $B'_i$ uses the modified past. We need to control
+the loss using the \emph{original} past.
+
+For clarity, the following exact coupling identity
+holds at every step $i$ belonging to the legs of any $Z$.
+Set
+\[
+       D_i(Z)=\E\|Z'_{\le i}-Z_{\le i}\|^2,\qquad D_0(Z)=0 .
+\]
+The two terms in the new difference are obtained from
+$(I-P_i)(B'_i-B_i)$ and $-P_i B_i$ by Gaussian
+contraction. Their row supports are orthogonal.
+Consequently
+\begin{equation}\label{couple}
+ D_i(Z)=D_{i-1}(Z)-\E\|P_i(B'_i(Z)-B_i(Z))\|_{\HS}^2
+                         +\E\|P_i B_i(Z)\|_{\HS}^2.
+\end{equation}
+For a missing leg there is no change. In particular
+$D_{d-1}(T)\le\sum_i\E\|P_iB_i(T)\|_{\HS}^2$.
+By Cauchy--Schwarz and Lemma~\ref{wick} the latter
+sum is at most
+\[
+         \sum_i\left(r_i\sum_{\max S=i}\pi_S(T)\right)^{1/2}
+              \le\left(r\sum_{S\in\cA}\pi_S(T)\right)^{1/2}.
+\]
+
+Since the original complete contraction has mean-square
+norm one, the triangle inequality gives the first bound.
+For the second, summing \eqref{couple} shows that
+$\sum_i\E\|P_i(B'_i(T)-B_i(T))\|_{\HS}^2\le\Delta$.
+Thus the sum of the actual losses
+$\sum_i\E\|P_i B'_i(T)\|_{\HS}^2$ is at most $4\Delta$.
+Finally pass to the closure and use the first bound
+at distance zero. The Euclidean and Zariski closures
+agree here by constructibility over $\C$.
+\end{proof}
+
+\section{The problem of a large background}
+
+A direct application of Theorem~\ref{basic} after
+subtracting a low-rank approximation can be expensive.
+The approximation may have much higher rank than
+the original tensor, even if the original tensor has
+the smaller target rank only in the limit. We show that
+one can charge such a subtraction at negligible cost
+if its spaces are known and sufficiently spread out
+on their proper subsets.
+
+Consider a sequence with parameter $N$ tending to infinity.
+Keep $d$ fixed. Let $r\ge1$ vary arbitrarily and let
+$u\ge1$ be fixed. Choose fixed positive exponents $a_s$
+for $1\le s\le d-1$ with
+\begin{equation}\label{growth}
+        a_{s-1}\ge 2a_s+2u+2\qquad(2\le s\le d-1),
+        \qquad R_s=r N^{a_s}.
+\end{equation}
+For each $S\in\cA$ write $s=|S|$. Take a subspace
+$W_S\subseteq V_S$ with dimension $b_S\le N^u R_s$
+and orthonormal column matrix $Z_S$. For $A\subsetneq S$,
+$A\ne\varnothing$, require
+\begin{equation}\label{Wflat}
+ W_S\perp W_A\otimes V_{S\setminus A},\qquad
+      \|\rho_A(Z_S)\|_{\op}\le b_S/R_{|A|}.
+\end{equation}
+An empty space gives an empty column list. Set
+\[
+                 \cL=\sum_{S\in\cA} W_S\otimes V_{S^c}.
+\]
+\begin{theorem}[Separation]\label{with}
+Suppose $\|T\|=1$, $T\perp\cL$ and
+$\|\rho_S(T)\|_{\op}\le 1/R_{|S|}$ for all
+$S\in\cA$. Then, uniformly for $\PR(Y)\le r$
+and $L\in\cL$ of arbitrary norm,
+\[
+                      \|T-Y-L\|^2\ge1-O(N^{-\beta}),
+        \qquad \beta=\min(1,a_{d-1}/2).
+\]
+The constant depends only on $d$.
+\end{theorem}
+
+\section{Control of the moving spaces}
+
+Here is a bound for the effect of perturbing an almost
+isometric family of vectors. All projections are orthogonal.
+\begin{lemma}\label{pert}
+Let $C,C'$ be matrices with $b$ columns, and let $U$
+be any further matrix with at most $l$ columns on the same
+row space. Projection $P$ onto $\im C'+\im U$ satisfies
+\[
+       P\le 8 CC^*+D,\qquad
+       0\le D\le2 I,\qquad
+       \Tr D\le 2l+4\|C^*C-I\|_{\HS}^2
+                                +8\|C-C'\|_{\HS}^2 .
+\]
+\end{lemma}
+\begin{proof}
+Let $Q$ project onto the left singular directions of $C$
+for singular values at least $1/2$. Then $Q\le 4CC^*$,
+$b-\rk Q\le2\|C^*C-I\|_{\HS}^2$ and
+$\Tr((I-P)Q)\le4\|(I-P)C\|_{\HS}^2
+\le4\|C-C'\|_{\HS}^2$.
+Using $\rk P\le b+l$ we bound
+$\Tr((I-Q)P)=\rk P-\rk Q+\Tr((I-P)Q)$.
+Apply $P\le2Q+2(I-Q)P(I-Q)$ by splitting any vector
+at $Q$. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{with}]
+Use the same construction as in Theorem~\ref{basic}, with
+one change. At step $i$ include in the projection $P_i$,
+besides the evaluated factors of $Y$, all columns of
+$B'_i(Z_F)$ for $F\in\cA$ with $\max F=i$.
+This kills $\cL$ regardless of the coefficients.
+Write $C'$ for the concatenation of those latter matrices
+and $C$ for the corresponding concatenation using the
+original Gaussian past. All sums below have boundedly
+many set indices, with constants depending only on $d$.
+
+First,
+\begin{equation}\label{gram}
+                       \E\|C^* C-I\|_{\HS}^2=O(r).
+\end{equation}
+For a diagonal block $F$, the Gram matrix has mean
+identity. By \eqref{wickeq} its expected squared norm
+has one term $b_F$, for $A=J\cup\{i\}=F$, since
+$\rho_F(Z_F)$ is a projector. This cancels upon
+centering. For two different blocks $F,S$, the term
+for $A=F$ or $A=S$, if present, is zero by
+\eqref{Wflat}. In all remaining terms $A$ is proper
+in both sets. With $j=\min(|F|,|S|)\ge2$ we have
+\begin{equation}\label{small}
+     \Tr(\rho_A(Z_F)\rho_A(Z_S))
+                \le b_F b_S/R_{j-1}
+                \le rN^{2u+2a_j-a_{j-1}}\le r N^{-2}.
+\end{equation}
+This includes the centered diagonal estimates. It
+proves \eqref{gram}.
+
+We prove by induction on $i$ that $D_i(Z_S)=O(r)$
+whenever $i<\max S$. At step $i$ the induction hypothesis
+gives $\E\|C-C'\|_{\HS}^2=O(r)$, starting with zero
+at step one. Lemma~\ref{pert} applies with $l\le r$,
+giving
+\begin{equation}\label{dom}
+         P_i\le 8 CC^*+D,\qquad
+                    0\le D\le2 I,\qquad \E\Tr D=O(r).
+\end{equation}
+For any raw matrix $B=B_i(Z)$ it follows that
+\begin{equation}\label{loss}
+   \E\|P_i B\|_{\HS}^2
+       \le 8\E\|C^*B\|_{\HS}^2
+          + O(\sqrt r)\left(\E\Tr((BB^*)^2)\right)^{1/2}.
+\end{equation}
+Indeed use Cauchy--Schwarz on the random matrices and
+$\Tr D^2\le 2\Tr D$. Independence of $D$ and $B$ is
+unnecessary.
+
+Apply this with $Z=Z_S$, $i\in S$ and $i<\max S$.
+The first term is $O(r)$ by exactly the cross estimate
+\eqref{small}, since $F$ ends at $i$ and $S$ does not.
+Again $A=F$ gives zero if present. In the second term
+the expected purity is $O(b_S^2/R_{s-1})=O(r)$ by
+\eqref{wickeq}, since every $A$ is proper in $S$.
+This proves $\E\|P_i B_i(Z_S)\|_{\HS}^2=O(r)$.
+Equation~\eqref{couple} gives the induction claim.
+Legs outside $S$ make no change. In particular
+\eqref{dom} and \eqref{loss} hold at every step.
+
+Finally put $Z=T$. In the cross term with each $Z_F$,
+$A=F$ gives zero since $T\perp\cL$. All the other terms
+are bounded individually by
+\[
+            b_F/R_{|F|-1}\le N^{-2}
+\]
+when $|F|\ge2$, with none when $|F|=1$.
+The expected purity is $O(1/R_{d-1})$ by the hypotheses
+on $T$. Hence
+\[
+         \sum_{i=1}^{d-1}\E\|P_i B_i(T)\|_{\HS}^2
+                      =O(N^{-2}+N^{-a_{d-1}/2}).
+\]
+As in the proof of Theorem~\ref{basic} the actual total
+loss is at most four times this sum. The full modified
+contraction of $T-Y-L$ equals that of $T$, and this
+contraction is mean-square contractive. This proves
+the result, even with $\min(2,a_{d-1}/2)$ in place
+of $\beta$.
+\end{proof}
+
+\section{Exact separation for invariant tensors}
+
+Let a compact group $G$ act unitarily on each leg.
+We do not require the legs to be irreducible. For each
+$S\in\cA$ let $Q_S$ be the orthogonal projector on the
+sum of all isotypic components of $V_S$ for irreducibles
+of dimension at most $R_{|S|}$. We use the same notation
+when extending by the identity on other legs. Assume
+\begin{equation}\label{size}
+             \rk(Q_S|_{V_S})\le N^u R_{|S|}.
+\end{equation}
+Here the rank refers to the projector on the indicated
+legs alone. As above the group, dimensions and $r$
+may vary with $N$. Write
+$\cH=\sum_{S\in\cA}\im Q_S$ in the whole tensor space.
+
+\begin{theorem}\label{invariant}
+With \eqref{growth} and \eqref{size}, for any invariant
+tensor $X$,
+\[
+ \inf_{\PR(Y)\le B}\|X-Y\|^2
+     \le \dist(X,\cH)^2,\qquad
+ \inf_{\PR(Y)\le r}\|X-Y\|^2
+     \ge(1-O(N^{-\beta}))\dist(X,\cH)^2 .
+\]
+where $B=\sum_{S\in\cA} N^u R_{|S|}$.
+In particular for all sufficiently large $N$, border
+partition rank at most $r$ implies $X\in\cH$ exactly.
+\end{theorem}
+\begin{proof}
+The upper approximation bound follows by expanding in
+bases of the individual low spaces. For the lower bound,
+trim each low space by defining
+\[
+ W_S=\im(Q_S|_{V_S})\ \cap\
+            \bigcap_{\varnothing\ne A\subsetneq S}\ker Q_A
+              \quad\text{inside }V_S .
+\]
+Here $Q_S$ commutes with every $Q_A$ in the intersection,
+since $Q_A$ commutes with the diagonal action on $S$.
+Thus the original space on $S$ is contained in $W_S$
+plus the sum of the lower spaces extended to $S$.
+Induction shows that $\cH=\sum_S W_S\otimes V_{S^c}$.
+Each $W_S$ is invariant. Its projector has on a proper
+subset $A$ a marginal commuting with the action on $A$
+and supported off $Q_A$. Each nonzero eigenvalue is
+therefore repeated more than $R_{|A|}$ times. The trace
+is $b_S$, giving \eqref{Wflat}.
+
+Let $L_0$ be the orthogonal projection of $X$ onto
+$\cH$. If $X=L_0$ we are done. Otherwise set
+$t=\|X-L_0\|$ and $T=(X-L_0)/t$. It is invariant,
+since $\cH$ is invariant. Its marginal on each
+$S\in\cA$ is supported off $Q_S$ and has trace one,
+so the same multiplicity argument gives the hypotheses
+of Theorem~\ref{with}. Apply it to $Y/t$ and $-L_0/t$,
+then multiply by $t^2$. The conclusion holds however
+small $t$ is, proving also the border assertion.
+\end{proof}
+
+For $G=\mathfrak S_N$ acting on $N$ copies of a fixed
+tensor format, \eqref{size} holds with fixed $u$ by
+Schur--Weyl duality. On any side there are polynomially
+many partitions, since the number of rows is bounded,
+and the Weyl dimension formula bounds each multiplicity
+by a polynomial. Taking $r$ to be border partition rank
+gives an at most polynomial ratio between partition
+rank and border partition rank for \emph{all}
+simultaneously permutation-invariant tensors of that
+format, including tensor powers. Determining which of
+the low spaces are needed for a power is a separate
+question treated in the companion paper on tree
+selection.
+\end{document}

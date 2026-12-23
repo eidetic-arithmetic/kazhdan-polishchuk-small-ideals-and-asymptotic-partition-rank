@@ -6,6 +6,10 @@ Nick Etz and Jason Gray. Assisted by OpenAI Astra and Anthropic Claude.
 
 [Read the paper (PDF, 70 pp.)](papers/kazhdan-polishchuk-small-ideals-and-partition-rank/Kazhdan-Polishchuk-Linear-Small-Ideals-and-Asymptotic-Partition-Rank.pdf) · [LaTeX source](papers/kazhdan-polishchuk-small-ideals-and-partition-rank/Kazhdan-Polishchuk-Linear-Small-Ideals-and-Asymptotic-Partition-Rank.tex) · [Proof audit](papers/kazhdan-polishchuk-small-ideals-and-partition-rank/PROOF-AUDIT.md) · [Lean 4.36.0 library](Lean/KazhdanPolishchukPartitionRank.lean) · [Axiom audit](Lean/AXIOM-AUDIT.txt)
 
+## Research drafts
+
+- [Approximate partition rank](research-drafts/approximate-partition-rank/README.md): second-order fluctuation law, four-cycle square-root-exponential separation, and error/success exponents, with the principal manuscript proof inputs. These are written research drafts; the predecessor’s Lean formalization does not establish their new probability arguments.
+
 ## The results
 
 Throughout, $K$ is an arbitrary field and $\mathbb{K} = \overline{K}$ is an algebraic closure.

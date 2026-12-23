@@ -1,0 +1,526 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}{Corollary}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Tr}{tr}
+\DeclareMathOperator{\PR}{PR}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\bS}{\mathfrak S}
+\newcommand{\bd}{\partial}
+\newcommand{\HS}{\mathrm{HS}}
+\title{Error and success exponents for partition rank\\
+\large One cut below the entropy threshold, one tree above it}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the best squared error of approximation of a
+complex tensor power by a sum of products across arbitrary
+cuts. At rates below the fixed-error threshold the largest
+squared overlap has the exponent of the best single cut.
+This follows from a dimension-logarithmic comparison
+with the masses of the largest Schmidt coefficients of
+an arbitrary tensor. Above the threshold and below the
+exact rate the error itself has the exponent of the
+best tree. A bounded lifting argument controls the
+cost of exchanging approximate tests on incompatible
+cuts. We deduce the rank rate at every exponentially
+small error tolerance.
+\end{abstract}
+
+\section{Statement}
+
+Use $d\ge2$ complex Hilbert spaces of fixed finite
+dimensions and a unit tensor $T\in V=\bigotimes_i V_i$.
+Write $\cA=\{S:\varnothing\ne S\subseteq[d-1]\}$
+for the cuts $S|S^c$. The partition rank $\PR$ is
+the least number of products across these cuts in a
+sum. A face is a family of pairwise disjoint or nested
+sets, and a tree is a maximal such family.
+Let $p_S$ be the positive eigenvalue list of the
+reduced matrix of $T$ on $S$, and use nats throughout.
+Set
+\[
+ \begin{split}
+   h&=\min_S H(p_S),\qquad
+   h_*=\lim_{N\to\infty}\frac1N\log\PR(T^{\otimes N}),\\
+   D_N(a)&=\inf_{\PR(Y)\le e^{Na}}\|T^{\otimes N}-Y\|^2.
+ \end{split}
+\]
+The exact rate $h_*$ is given by the finite tree formula
+of \cite{selection}, and $0\le h\le h_*$.
+Powers group corresponding legs. We have
+\[
+    1-D_N(a)=\sup_{\substack{\|Y\|=1\\\PR(Y)\le e^{Na}}}
+                      |\langle Y,T^{\otimes N}\rangle|^2
+\]
+by optimizing the scalar, for $a\ge0$.
+
+For each tree $F$ define $P_{F,n}(a)$ by the following
+joint Schur measurement. On $n$ copies take simultaneous
+permutations of copies on the legs of each side $S\in F$,
+and measure the central isotypic label $\lambda_S\vdash n$.
+The projectors commute by nesting or disjointness.
+$P_{F,n}(a)$ is the probability on $T^{\otimes n}$
+that $H(\lambda_S/n)\ge a$ on \emph{every} edge
+of $F$. Define
+\begin{equation}\label{I}
+ I_F(a)=\inf_{n\ge1} -\frac1n\log P_{F,n}(a),
+       \qquad I(a)=\max_{F\ {\rm tree}} I_F(a)
+\end{equation}
+with $-\log 0=+\infty$. This is a regularized formula
+with tests in finite degrees. No equality of the
+optimizing trees for different rates is assumed.
+
+\begin{theorem}\label{main}
+For all $a\ge0$
+\begin{equation}\label{success}
+  -\log(1-D_N(a))=
+      N \min_{S\in\cA}\ \min_{q}
+        \left(D(q\|p_S)+(H(q)-a)_+\right)+O_T(\log(N+1)),
+\end{equation}
+where $q$ ranges over probability vectors on the support
+of $p_S$, and $D$ is relative entropy. For $0\le a<h_*$
+one has
+\begin{equation}\label{error}
+          \lim_{N\to\infty}-\frac1N\log D_N(a)= I(a).
+\end{equation}
+The function $I$ is finite, nondecreasing and convex
+there. It is zero for $a\le h$ in this interval and
+strictly increasing for $h<a<h_*$. For $a>h_*$ the
+error is eventually zero.
+\end{theorem}
+
+The two assertions concern the two different small
+quantities. Each cut alone can attain its own success
+exponent in \eqref{success}. Each tree alone has error
+exponent $I_F(a)$ for $a<h_*$, as shown below. The
+theorem does not prescribe an error exponent at the
+exact endpoint $a=h_*$. At the finer scale of a
+fixed nonzero error the difference between arbitrary
+cuts and the best tree can be exponential in $\sqrt N$
+by \cite{fluct}.
+
+\begin{cor}\label{inverse}
+For each $b>0$ the limiting log rank per copy required
+for squared error at most $e^{-bN}$ is
+\[
+             \inf\big(\{a\in[0,h_*): I(a)>b\}\cup\{h_*\}\big).
+\]
+This holds for exact approximants with the stipulated
+error, as well as for the infimum of errors.
+\end{cor}
+\begin{proof}
+Use \eqref{error} at rates strictly on either side
+of the proposed value, and exact decompositions above
+$h_*$. A positive value of $I$ cannot persist on a
+nontrivial interval by convexity and $I(0)=0$ when
+$h_*>0$. The case $h_*=0$ is immediate.
+\end{proof}
+
+\section{Comparison with single-cut Schmidt masses}
+
+For a matrix $M$ write
+$\Phi_r(M)=\sum_{j\le r}s_j(M)^2$ for the sum of squares
+of its $r$ largest singular values, padding by zeros.
+For a tensor write $M_S(T)$ for the flattening at $S$.
+We first record the needed finite-dimensional Gaussian
+inequality.
+
+\begin{lemma}\label{matrix}
+Let $M=\sum_j g_j A_j$ be an $m$-by-$n$ matrix with
+independent standard complex Gaussian coefficients.
+For a positive matrix $C$ put $\Lambda_r(C)$ equal
+to the sum of its largest $r$ eigenvalues. Then
+\[
+   \E\Phi_r(M)\le C_0\log(2+m+n)
+   \left(\Lambda_r\Big(\sum_j A_j A_j^*\Big)
+         +\Lambda_r\Big(\sum_j A_j^* A_j\Big)\right)
+\]
+for an absolute constant $C_0$ and every integer $r\ge1$.
+\end{lemma}
+\begin{proof}
+Let $L,R$ project onto the top $r$ directions of the
+two variance matrices, using the entire space if smaller.
+The expected squared Hilbert--Schmidt norm of
+$M-(I-L)M(I-R)$ is at most the sum in parentheses, by
+orthogonal splitting. The row and column variance
+operator norms of $M_0=(I-L)M(I-R)$ are each bounded by
+that sum divided by $r$, by compression and the
+$(r+1)$st eigenvalue bound.
+For completeness, a Hermitian Gaussian series
+$H=\sum_j x_j B_j$ with real standard independent $x_j$
+in dimension $l$ satisfies
+\[
+           \E\Tr H^{2p}\le l(2p-1)!!\left\|\sum_j B_j^2
+                                              \right\|_{\op}^p .
+\]
+Indeed Gaussian integration by parts writes the moment
+as the sum over $j$ and $k=0,\ldots,2p-2$ of
+$\E\Tr(B_j H^k B_j H^{2p-2-k})$. In an eigenbasis
+of $H$, weighted arithmetic-geometric mean on the
+absolute eigenvalues bounds each trace by
+$\Tr(B_j^2 H^{2p-2})$, also immediate for $p=1$.
+This proves the recurrence. Apply the bound to the
+Hermitian dilation of $M_0$ using real and imaginary
+parts. The variance is block diagonal with the stated
+row and column variances. Take $p=\lceil\log(2+m+n)\rceil$
+to bound $\E\|M_0\|_{\op}^2$ by a constant times
+$\log(2+m+n)$ times the variance bound.
+Use $\Phi_r(M_0)\le r\|M_0\|_{\op}^2$ and the triangle
+inequality for $\Phi_r^{1/2}$, which is the maximum
+Hilbert--Schmidt norm after a rank-$r$ projection.
+\end{proof}
+
+\begin{prop}\label{single}
+For a unit tensor $T$ and an integer
+$r\ge1$ put $B=\max_S\Phi_r(M_S(T))$ and $D=\dim V$.
+Then
+\[
+         B\le \sup_{\substack{\|Y\|=1\\\PR(Y)\le r}}
+              |\langle T,Y\rangle|^2
+                  \le C_d\log(2+D)^{d-2}\,B.
+\]
+\end{prop}
+\begin{proof}
+The lower bound is Schmidt truncation. For the upper
+bound use the adaptive contractions of \cite{adapt}.
+At step $i=1,\ldots,d-1$ the projection $P_i$ onto the
+evaluated factors of the proposed approximant ending
+at $i$ has rank at most $r$. Write $B_i(T)$ for the
+matrix with row space $V_i$ and columns all later legs
+after contracting earlier legs by \emph{independent}
+standard complex Gaussian covectors. Equations of the
+coupling in Theorem 1 of \cite{adapt} give, for every
+approximant $Y$ of rank at most $r$,
+\[
+   1-\|T-Y\|^2
+                \le4\sum_{i<d}\E\|P_iB_i(T)\|_{\HS}^2
+                \le4\sum_{i<d}\E\Phi_r(B_i(T)).
+\]
+For a fixed $i$, condition on all but the last Gaussian
+vector. The two variance matrices in Lemma~\ref{matrix}
+are the reduced matrices obtained by placing that
+contracted leg on one or the other side of the current
+flattening, with the remaining contractions still made.
+Their $\Lambda_r$ values are precisely the corresponding
+$\Phi_r$ values. Undo the contractions one by one. At
+every step $i$ stays on one side and $d$ on the other.
+Thus every final matrix is a flattening of $T$ at a
+nontrivial cut. There are at most $d-2$ applications
+of the lemma in each branch, proving the bound after
+optimizing the scalar of $Y$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{success}]
+For $T^{\otimes N}$ the logarithmic factor is polynomial
+in $N$. At a cut the squared singular values are the
+product probabilities on words of length $N$ from $p_S$.
+The mass of the best $\lfloor e^{Na}\rfloor$ words
+of a single type $q$ is, within polynomial factors,
+\[
+                e^{-N(D(q\|p_S)+(H(q)-a)_+)} .
+\]
+Indeed the type has size $e^{NH(q)}$ up to polynomial
+factors and all its words have the same probability.
+Take the largest such mass, using the polynomial
+number of types for the upper bound. Rounding a
+probability vector to a type changes the objective
+by $O_T(\log(N+1)/N)$ by the entropy modulus of
+continuity. Apply Proposition~\ref{single}.
+\end{proof}
+
+\section{The tree probabilities}
+
+Write $H_{F,n}(a)$ for the joint subspace of shapes
+in the event defining $P_{F,n}(a)$, including the
+direct sum over all qualifying lists. We use
+\begin{equation}\label{concat}
+ H_{F,n}(a)\otimes H_{F,m}(b)
+           \subseteq H_{F,n+m}\left(\frac{na+mb}{n+m}\right).
+\end{equation}
+In fact at each edge every output shape is dominated
+by the sum of the input shapes by Littlewood--Richardson
+branching. Use Schur concavity and concavity of entropy,
+then the compatibility on $F$. The statement holds also
+for dual tests. Orthogonal projection of a tensor power
+therefore gives the probability inequality
+\[
+    P_{F,n+m}\left(\frac{na+mb}{n+m}\right)
+                         \ge P_{F,n}(a)P_{F,m}(b).
+\]
+The least Hilbert norm of a dual test in the corresponding
+joint subspace taking value one on $T^{\otimes n}$ is
+$P_{F,n}(a)^{-1/2}$ when that probability is positive.
+
+Let $h_F$ be the log rank rate for $\PR_F$ from
+\cite{tree}. By joint Schur resolution and the
+dimension bound in \cite{selection}, for every
+$a<h_F$ there are present joint lists with all
+entropies at least $a$ in all sufficiently large
+degrees. Otherwise assigning each joint term to
+an edge of smaller entropy contradicts $h_F$.
+Hence $I_F$ is finite on $(-\infty,h_F)$.
+It is nonnegative, nondecreasing, and zero on
+$(-\infty,0]$. It is convex on this open interval
+by \eqref{concat}. Indeed for any rational mixing
+coefficient choose repetitions of two given test
+lengths in the appropriate integer proportions.
+This proves rational convexity after taking infima.
+For a real coefficient with distinct input rates,
+approximate it from the side of larger mixed rate
+and use monotonicity. Thus $I_F$ is continuous there.
+Moreover for every $a<h_F$
+\begin{equation}\label{tree-limit}
+       \lim_{N\to\infty}-N^{-1}\log P_{F,N}(a)=I_F(a).
+\end{equation}
+To see this, choose a fixed degree $m$ for $a'>a$
+near optimal in \eqref{I}, with $a'<h_F$.
+Repeat it and pad arbitrarily many times with a final
+block of fewer than $m$ copies at rate zero. For large
+$N$ the resulting rate exceeds $a$ and the loss in
+negative log probability per copy is bounded above
+by the chosen rate of loss at $m$. Let $a'$ decrease
+to $a$ and use continuity. The reverse inequality
+holds by definition.
+
+In particular $I$ is finite, convex and continuous
+on $(-\infty,h_*)$, since $h_*=\min_F h_F$.
+For $a<h_F$ the error exponent using only this tree
+is $I_F(a)$ for $a\ge0$. For the lower bound on the
+exponent discard the subspace $H_{F,N}(a-\eta)$,
+$\eta>0$. Every remaining component of the power
+has a cut of rank at most a polynomial times
+$e^{N(a-\eta)}$, and there are polynomially many
+components. The resulting approximant has error
+squared $P_{F,N}(a-\eta)$. Apply \eqref{tree-limit}
+and continuity.
+
+For the other direction choose $0<2\eta<h_F-a$.
+Use low projectors $Q_S$ on side $S$ for symmetric
+group dimensions at most $R=e^{N(a+\eta)}$.
+Let $X$ be the part of $T^{\otimes N}$ off their sum,
+i.e.\ the joint high projection. Its squared norm
+is at least $P_{F,N}(a+2\eta)$ eventually by the
+hook formula. We show that the error norm is at least
+$(1-o(1))\|X\|$ uniformly at the stipulated rank.
+
+Indeed, trim the low space on $S$ to $W_S$ by imposing
+the high condition on all $A\in F$ properly inside $S$.
+These commuting conditions leave the total sum of
+extended low spaces unchanged, by induction on the
+side. The dimension $b_S$ of $W_S$ on $S$ is bounded
+by $R$ times a polynomial in $N$ by Schur--Weyl duality.
+For $A\in F$ properly inside $S$, the marginal on $A$
+of the projector $P_{W_S}$ is supported off $Q_A$ and
+has operator norm at most $b_S/R$ by invariance and
+trace. The same argument gives operator norm
+$\|X\|^2/R$ as an upper bound for the marginal of $X$
+on any $S\in F$.
+
+Let $U_S$ be the span of the factors on $S$ in a
+proposed decomposition of $Y$, so
+$\sum_S\dim U_S\le e^{Na}$. Enlarge each $W_S$
+by $U_S$. To compute the sum space, process sides
+in increasing size. At $S$ let $C_S$ be the product
+of $I-P'_A$ over all earlier $A\subsetneq S$ in $F$,
+where $P'_A$ are the already constructed projectors.
+Define $P'_S$ by projection onto $C_S(W_S+U_S)$ on
+side $S$. All these projectors commute, since modified
+nested spaces are orthogonal and disjoint sides commute.
+The sum of their extended spaces contains the original
+enlarged spaces, since at each step $I-C_S$ is supported
+on earlier spaces. Put
+\[
+         l_S=\Tr(P'_S(I-P_{W_S}))
+\]
+with the trace on side $S$ alone. Then
+\[
+ l_S\le\dim U_S+\Tr(P_{W_S}(I-C_S))
+       \le\dim U_S+\sum_{\substack{A\in F\\A\subsetneq S}}
+                                              (b_S/R)\,l_A .
+\]
+For the first bound the projection onto $C_S W_S$
+acts on $W_S$ as $C_S$, and the enlargement adds
+at most $\dim U_S$ dimensions. For the second, use
+$I-C_S\le\sum_{A\subsetneq S}P'_A$ over these earlier
+sides and the bound on the marginal supported off
+$W_A$. Thus $l_S\le e^{Na}$ times a polynomial.
+Since $\|P'_S X\|^2\le l_S\|X\|^2/R$, the product
+$\prod_{S\in F}(I-P'_S)$ retains $(1-o(1))\|X\|^2$
+of squared norm. It kills both $Y$ and $T^{\otimes N}-X$.
+This proves the claimed relative bound. Use
+\eqref{tree-limit} and send $\eta$ to zero to finish
+the tree case. In particular the unrestricted error
+exponent has lower limit at least $I(a)$.
+
+\section{Controlling the exchange of approximate tests}
+
+We prove the reverse inequality for the unrestricted
+rank. The issue is that a very small nonzero component
+on one tree may in principle be canceled by products
+on a different tree. We keep quantitative bounds in
+the alternating exchange from \cite{selection}.
+
+Fix $a<a'<h_*$ with $a\ge0$ and $\epsilon>0$.
+For every face $M$, including the empty face, extend
+it to a tree. By \eqref{I} and \eqref{concat} we may
+choose a test $f_M$ at one common fixed degree $m$ with
+\begin{equation}\label{cost}
+ f_M(T^{\otimes m})=1,\qquad
+ \|f_M\|\le e^{m(I(a')+\epsilon)/2}=:B,\qquad
+     H(\lambda_S/m)\ge a'\quad(S\in M)
+\end{equation}
+on every shape in its support at $S$. To obtain the
+common degree, first use near optimal tests for each
+tree and then concatenate to a common multiple.
+Write $N=pm+t$, $0\le t<m$, with a common padding
+test $g$ of norm one in degree $t$ taking value one.
+
+Use the low projectors on every cut with
+$R_S=e^{Na} N^{a_{|S|}}$ as in the adaptive separation
+proposition of \cite{selection}. Here the fixed
+exponents $a_j$ are chosen there with polynomial
+multiplicity bounds. Let $\cL$ be the sum of the
+low spaces at degree $N$, and $\tau=\dist(T^{\otimes N},\cL)$.
+The infimum error satisfies
+\begin{equation}\label{adaptive}
+                           D_N(a)\ge(1-o(1))\tau^2.
+\end{equation}
+
+Use the compatible cut complex $C_j(n)$ of
+\cite{selection}, restricted to simultaneous invariants
+in degree $n$, with these same thresholds for
+$n=N-lm$, $0\le l\le K$, where $K$ is the maximal
+face size. We recall the facts needed.
+Its $j$th group is the orthogonal direct sum over
+$j$-faces $M$ of the invariant tensor spaces supported
+on the low channels on $M$. Its boundary $\bd$ deletes
+one member at a time by signed inclusion. The complex
+is exact in positive degrees. All nonzero singular
+values of each boundary are bounded below uniformly
+in $N$. Indeed the weighted Laplacian in the proof
+of the complex theorem in \cite{selection} has such
+a lower bound in every positive degree. Restrict to
+the orthogonal complement of the boundary kernel.
+Undoing the weights costs a bounded factor by the
+diagonal conjugacies of that proof, equivalently by
+using the norm of the weighted right inverse on the
+image. This holds on invariants by commutation with
+the group action.
+
+Put $E=(V^*)^{\otimes m}$ and $J=\{\ell\in E:
+\ell(T^{\otimes m})=0\}$. On maps defined on exterior
+powers of $J$ use the alternating contraction $\delta$
+from \cite{selection}, which raises exterior degree
+by one and contracts $m$ copies in the output.
+It commutes with $\bd$, has square zero and has
+bounded norm since $m$ and $K$ are fixed. Use the
+ordinary Hilbert norms on the spaces of maps, viewing
+them as tensors. Contraction preserves the absolute
+dimension thresholds by branching on restriction.
+Let $Y_1\in C_1(N)$ satisfy
+$\bd Y_1=P_{\cL}T^{\otimes N}$, possible by averaging.
+Inductively choose
+\[
+ Y_{j+1}:\bigwedge^j J\longrightarrow C_{j+1}(N-jm)
+\]
+so that
+\begin{equation}\label{defect}
+            \|\delta Y_j-\bd Y_{j+1}\|\le C\tau
+                        \qquad(1\le j\le K),\qquad Y_{K+1}=0 .
+\end{equation}
+In fact $\|\bd\delta Y_1\|\le C\tau$ since
+$\delta(T^{\otimes N})=0$. At subsequent steps use
+$\bd\delta Y_j=\delta(\bd Y_j-\delta Y_{j-1})$.
+By the uniform singular value bound the distance of
+$\delta Y_j$ to the kernel of the boundary is
+$O(\tau)$, so lift its kernel projection by exactness.
+The top kernel is zero. Constants here may depend
+on $m$, which is fixed before $N$ tends to infinity.
+
+To be explicit about the cost on the dual side, the
+simplex tests of \cite{selection} for a flag
+$\varnothing=M_0\subset M_1\subset\cdots\subset M_j$
+now have the form
+\[
+ \bigwedge_{i=1}^j(f_{M_i}-f_{M_{i-1}})\ \otimes\
+      \sum_{l_0+\cdots+l_j=p-j}
+                         f_{M_0}^{l_0}\cdots f_{M_j}^{l_j},
+\]
+where the sum is over nonnegative counts in the symmetric
+product and $g$ is included upon evaluation. The signs
+for flags are the permutation signs of the additions.
+Every monomial acts by a functional of norm at most
+$C_m B^p$ including the wedge evaluations, by
+\eqref{cost}. The number of terms is polynomial in $N$.
+The omitted-initial-face terms in the boundary identity
+vanish exactly when paired with the corresponding
+component of $Y_j$. Indeed all their factors share the
+first added cut. By \eqref{concat}, with the bounded
+padding taken into account, the shapes there have
+entropy at least $a'-O(1/N)$, so their dimensions
+exceed $R_S$ for large $N$ by the hook formula.
+
+The signed pairing identity in Section 5 of
+\cite{selection} now gives
+\[
+                    1\le C_m (N+1)^K B^p\,\tau .
+\]
+For clarity, start by evaluating $f_\varnothing^p g$
+on the full power, obtaining one. Replacing the power
+by $\bd Y_1$ costs at most $B^p\tau$. In each subsequent
+degree the alternating pairing with $\bd Y_j$ equals
+the negative pairing of the next flag tests with
+$\delta Y_j$, by the simplex identity. Replace the
+latter by $\bd Y_{j+1}$ at the cost bounded by
+\eqref{defect} times the total norm of those tests.
+There are $K$ steps and the final replacement is by
+zero. This proves the bound without a condition
+number for any supplied partition decomposition.
+
+By \eqref{adaptive} and \eqref{cost} the upper limit of
+$-N^{-1}\log D_N(a)$ is at most $I(a')+\epsilon$.
+Let $\epsilon$ decrease to zero and use continuity at
+$a$ to conclude \eqref{error}. The strong converse in
+\cite{selection} or \eqref{success} gives $I(a)=0$
+for $a<h$, and the single-cut Schmidt approximation
+at a minimizing cut has exponentially small error
+for $a>h$. Continuity and convexity give the stated
+behavior wherever $a<h_*$. Above $h_*$ exact rank
+suffices for all large $N$ by its definition.
+
+\begin{thebibliography}{9}
+\bibitem{adapt} Companion manuscript,
+\href{https://github.com/Jason1649/Math/blob/main/research/forced-computation/adaptive-contractions.pdf}
+{Adaptive contractions and partition rank},
+13 December 2026.
+\bibitem{selection} Companion manuscript,
+\href{https://github.com/Jason1649/Math/blob/main/research/forced-computation/tree-selection.pdf}
+{Asymptotic partition rank is attained on a tree},
+13 December 2026.
+\bibitem{fluct} Companion manuscript,
+\href{https://github.com/Jason1649/Math/blob/main/research/forced-computation/error-fluctuations.pdf}
+{The fluctuation law for approximate partition rank},
+13 December 2026.
+\bibitem{tree} Companion manuscript,
+\href{https://github.com/Jason1649/Math/blob/main/research/forced-computation/tree-prices.pdf}
+{The price of a tensor on a tree}, 13 December 2026.
+\end{thebibliography}
+\end{document}
